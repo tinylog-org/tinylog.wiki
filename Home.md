@@ -3,4 +3,4 @@ The documentation for tinylog 1.x is available on the [tinylog website](http://w
 ## Documentation
 
 - [tinylog 1.x (stable)](http://www.tinylog.org/documentation)
-- [tinylog 2.x (under development)](Documentation.md)
+- [tinylog 2.x (under development)](Documentation)

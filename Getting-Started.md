@@ -38,4 +38,4 @@
 	18:29:57.382 INFO: Hello World!
 	```
 
-	For a detailed documentation of all configuration parameters, see the [configuration page](Configuration.md) and for all logging methods, see the [logging page](Logging.md).
+	For a detailed documentation of all configuration parameters, see the [configuration page](Configuration) and for all logging methods, see the [logging page](Logging).

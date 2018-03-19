@@ -1,8 +1,8 @@
-- [Documentation](Documentation.md)
-	- [Getting Started](Getting-Started.md)
-	- [Logging](Logging.md)
-	- [Configuration](Configuration.md)
-	- [Extending](Extending.md)
+- [Documentation](Documentation)
+	- [Getting Started](Getting-Started)
+	- [Logging](Logging)
+	- [Configuration](Configuration)
+	- [Extending](Extending)
 
 ---
 
