@@ -60,7 +60,7 @@ Logger.error(LocalDate.now());
 
 ## Exceptions
 
-Exceptions and other throwables can be directly passed to a logging method. An addtional textual message is optional.
+Exceptions and other throwables can be directly passed to a logging method. An additional textual message is optional.
 
 ```java
 Logger.trace(ex);
@@ -80,9 +80,9 @@ Logger.warn(ex, "Cannot divide {} by {}", a, b);
 Logger.error(ex, "Cannot divide {} by {}", a, b);
 ```
 
-## Lazzy Logging
+## Lazy Logging
 
-Sometimes a message or an argument has to be computed specifically for logging. For exepensive computations, lazzy logging with lambda expressions are recommended as they will be only evaluated if a log entry is actually output.
+Sometimes a message or an argument has to be computed specifically for logging. For expensive computations, lazy logging with lambda expressions are recommended as they will be only evaluated if a log entry is actually output.
 
 ```java
 Logger.trace(() -> compute());
@@ -120,7 +120,7 @@ If a tag is used extensively, an instance of a tagged logger can be held:
 TaggedLogger logger = Logger.tag("SYSTEM");
 ```
 
-Usally the static logger is used for untagged log entries. However, it is also possible to get an untagged logger that works exactly like the static logger:
+Usually the static logger is used for untagged log entries. However, it is also possible to get an untagged logger that works exactly like the static logger:
 
 ```java
 TaggedLogger logger = Logger.tag(null);
