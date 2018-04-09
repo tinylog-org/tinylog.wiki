@@ -25,3 +25,13 @@ java -jar -Dtinylog.writer.level="debug" application.jar
 ```
 
 tinylog can also configured programmatically by using the class `Configuration`. Individual properties can be set or override via `Configuration.set(String key, String value)`. A complete configuration can also be passed as a map via `Configuration.replace(Map<String, String> configuration)`. All properties that have already been set are overwritten. The configuration of tinylog is immutable. When the first log entry is issued, further configuration changes are ignored.
+
+## Locale
+
+The locale is primarily used for formatting numbers and dates. If not explicitly set, the default locale of the JVM is used.
+
+Example:
+
+```properties
+locale = en_US
+```
