@@ -66,3 +66,13 @@ writer2       = file
 writer2.file  = log.txt
 writer2.level = info
 ```
+
+## Writing Thread
+
+Writers can be executed in a separate thread. The advantage is that the application itself will not be blocked by slow IO operations. The writing thread is running with low priority and shuts down automatically together with the application.
+
+Example:
+
+```properties
+writingthread = true
+```
