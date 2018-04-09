@@ -67,6 +67,36 @@ writer2.file  = log.txt
 writer2.level = info
 ```
 
+## Tags
+
+Writers can be bound to a tag for outputting only log entries with a definied tag. If a writer is bound to a tag, all untagged log entries and log entries with other tags are ignored by this writer.
+
+Example:
+
+```properties
+writer     = console
+writer.tag = SYSTEM
+```
+
+```java
+Logger.tag("SYSTEM").info("Hello World!"); // Output
+Logger.info("Hello World!");               // Ignored
+```
+
+A minus "-" can be used as paceholder for untagged log entries.
+
+Example:
+
+```properties
+writer     = console
+writer.tag = -
+```
+
+```java
+Logger.tag("SYSTEM").info("Hello World!"); // Ignored
+Logger.info("Hello World!");               // Output
+```
+
 ## Writing Thread
 
 Writers can be executed in a separate thread. The advantage is that the application itself will not be blocked by slow IO operations. The writing thread is running with low priority and shuts down automatically together with the application.
