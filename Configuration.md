@@ -35,3 +35,34 @@ Example:
 ```properties
 locale = en_US
 ```
+
+## Severity Level
+
+tinylog supports five severity levels trace, debug, info, warning and error. Log entries with severity level trace are the least important and with error the most important. Info is the default severity level. This means that only log entries with the severity level info and above (info, warning and error) are output and all other log entries (trace and debug) are ignored. The value `off` disables all kinds of logging.
+
+Example:
+
+```properties
+level = warning
+```
+
+If required, particular severity levels for packages or classes can be set. This overrides the default severity level.
+
+Example:
+
+```properties
+level@org.tinylog = debug
+```
+
+If multiple writers are used, it is possible to define particular severity levels for them. In that case, these writers will only output log entries with the defined severity level or higher.
+
+Example:
+
+```properties
+writer1       = console
+writer1.level = debug
+
+writer2       = file
+writer2.file  = log.txt
+writer2.level = info
+```
