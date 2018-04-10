@@ -227,6 +227,19 @@ writer2.file  = log.txt
 
 The definition of format patterns and severity levels is optional. If not definied, default values will be used.
 
+### Console Writer
+
+The console writer is the default writer of tinylog and writes log entries to the console. By default, warnings and errors will be written to the standard error stream ([System.err](http://docs.oracle.com/javase/10/docs/api/java/lang/System.html#err)) and all other severity levels to the standard output stream ([System.out](http://docs.oracle.com/javase/10/docs/api/java/lang/System.html#out)). The streams are configurable. It is possible to output all log entries regardless of the severity level to the same stream.
+
+Example:
+
+```properties
+writer        = console
+writer.level  = debug              # (optional)
+writer.format = {level}: {message} # (optional)
+writer.stream = err                # ("err" or "out", optional)
+```
+
 ## Writing Thread
 
 Writers can be executed in a separate thread. The advantage is that the application itself will not be blocked by slow IO operations. The writing thread is running with low priority and shuts down automatically together with the application.
