@@ -191,6 +191,42 @@ Logger.tag("SYSTEM").info("Hello World!"); // Ignored
 Logger.info("Hello World!");               // Output
 ```
 
+## Writers
+
+A writer outputs issued log entries (e.g. to a log file or to the console). All log entries are written to the console by default if no other writer is configured yet. Out of the box, tinylog contains six different writers.
+
+Writer            | Name         | Description
+:---------------- |:------------ |:------------
+ConsoleWriter     | console      | Writes log entries to the console
+FileWriter        | file         | Writes log entries to a defined file
+JdbcWriter        | jdbc         | Inserts log entries into a SQL database
+LogcatWriter      | logcat       | Forwards log entries to Android's native logging system
+RollingFileWriter | rolling file | Like _FileWriter_ but uses multiple files by rotating them
+SharedFileWriter  | shared file  | Like _FileWriter_ but supports writing of multiple instances of an application to the same file
+
+Example:
+
+```properties
+writer        = console
+writer.level  = info
+writer.format = {level}: {class}.{method}() {message}
+```
+
+Multiple writers can be used in parallel. For example, it is possible to write log entries to the console and to a log file. Each writer must be defined via a unique property that starts with "writer". These can be meaningful names such as `writerConsole` or `writerFile`, or simply consecutively numbered names.
+
+Example:
+
+```properties
+writer1       = console
+writer1.level = debug
+
+writer2       = file
+writer2.level = info
+writer2.file  = log.txt
+```
+
+The definition of format patterns and severity levels is optional. If not definied, default values will be used.
+
 ## Writing Thread
 
 Writers can be executed in a separate thread. The advantage is that the application itself will not be blocked by slow IO operations. The writing thread is running with low priority and shuts down automatically together with the application.
