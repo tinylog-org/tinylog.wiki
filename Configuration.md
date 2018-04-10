@@ -45,6 +45,81 @@ Runtime.getRuntime().addShutdownHook(new Thread() {
 });
 ```
 
+## Format Pattern
+
+A format pattern describes the format for outputting log entries. The default format pattern for the console writer and all file based writers is `{date} [{thread}] {class}.{method}()\n{level}: {message}`.
+
+Placeholder             | Description
+:---------------------- |:------------
+{closing-curly-bracket} | Closing curly bracket: "{"
+{class}                 | Fully-qualified name of the class in which the log entry was issued
+{class-name}            | Name of the class (without package) in which the log entry was issued
+{context: key}          | Value from thread-based context ("key" should be replaced by a real key)
+{date}                  | Date and time of issuing the log entry. Optionally there can be a custom date format pattern such as "{date: HH:mm:ss.SSS}". The date format pattern is compatible with [SimpleDateFormat](https://docs.oracle.com/javase/10/docs/api/java/text/SimpleDateFormat.html) and on Java 9 or higher also with [DateTimeFormatter](https://docs.oracle.com/javase/10/docs/api/java/time/format/DateTimeFormatter.html) that supports milliseconds and nanoseconds. The default date format pattern is "yyyy-MM-dd HH:mm:ss".
+{exception}             | Logged exception including stack trace
+{file}                  | Filename of the source file in which the log entry was issued
+{level}                 | Severity level of the log entry
+{line}                  | Line number of the source file in which the log entry was issued
+{message}               | Logged message including exception and stack trace if present
+{message-only}          | Only logged message without exception and stack trace
+{method}                | Name of the method in which the log entry was issued
+{opening-curly-bracket} | Opening curly bracket: "}"
+{package}               | Package in which the log entry was issued
+{pid}                   | Process ID of the application
+{tag}                   | Tag of log entry. By default, nothing will be output for untagged log entries. However, a default text can be output if explicitly configured, like {tag: none} for example.
+{thread}                | Name of the thread in which the log entry was issued
+{thread-id}             | ID of the thread in which the log entry was issued
+
+Example:
+
+```properties
+writer        = console
+writer.format = {level}: {class}.{method}()\t{message}
+```
+
+Optionally the minimum size of a placeholder or a group of placeholders can be defined. This is, for example, useful to format placeholders as columns.
+
+Example:
+
+```properties
+writer        = console
+writer.format = {{level}:|min-size=8} {message}
+```
+
+The indentation level of new lines of a multiline message is configurable. Additionally, each tab at the beginning of a line will be replaced by the defined number of spaces.
+
+Example:
+
+```properties
+writer        = console
+writer.format = {level}: {message|indent=4}
+```
+
+```java
+Logger.info("Multiple lines\nFirst line\n\tLine with tabs\nAnother line");
+```
+
+```
+INFO: Multiple lines
+    First line
+        Line with tabs
+    Another line
+```
+
+By default, stack trace elements of an exception are indented by a tab. The exception class name and description are not indented. However, a defined indentation level works for exceptions exactly as for multiline messages.
+
+```java
+Logger.error(exception);
+```
+
+```
+ERROR: java.lang.RuntimeException: java.io.FileNotFoundException: file.log
+        at Application.run(Application.java:14)
+        at Application.main(Application.java:10)
+    Caused by: java.io.FileNotFoundException: file.log
+        at Application.main(Application.java:9)
+```
+
 ## Locale
 
 The locale is primarily used for formatting numbers and dates. If not explicitly set, the default locale of the JVM is used.
