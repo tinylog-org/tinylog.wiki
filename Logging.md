@@ -1,6 +1,6 @@
 Unlike other logging frameworks, tinylog has a static logger. Thus, the logger class can be used directly without creating an instance of the logger.
 
-tinylog supports five different severity levels: trace, debug, info, warning and error. By default, only log entries with the severity level info and higher (info, warning and error) are output and all other log entries (trace and debug) are ignored. The logging methods are named according to the severity levels (e.g. `Logger.trace()` for trace). An exception is the severity level warning with the associated logging method `Logger.warn()`.
+tinylog supports five different severity levels: trace, debug, info, warning, and error. By default, only log entries with the severity level info and higher (info, warning, and error) are output and all other log entries (trace and debug) are ignored. The logging methods are named according to the severity levels (e.g. `Logger.trace()` for trace). An exception is the severity level warning with the associated logging method `Logger.warn()`.
 
 ## Plain Text
 
@@ -16,7 +16,7 @@ Logger.error("Hello World!");
 
 ## Text with Arguments
 
-Texts can be assembled at run time by using "{}" placeholders. Due to performance reasons, "{}" placeholders should be used instead of manual concatenation of strings by using the "+" operator.
+Texts can be assembled at runtime by using "{}" placeholders. Due to performance reasons, "{}" placeholders should be used instead of manual concatenation of strings by using the "+" operator.
 
 ```java
 Logger.trace("Divide {} by {}", a, b);
@@ -82,7 +82,7 @@ Logger.error(ex, "Cannot divide {} by {}", a, b);
 
 ## Lazy Logging
 
-Sometimes a message or an argument has to be computed specifically for logging. For expensive computations, lazy logging with lambda expressions are recommended as they will be only evaluated if a log entry is actually output.
+Sometimes a message or an argument has to be computed specifically for logging. For expensive computations, lazy logging with lambda expressions is recommended as they will be only evaluated if a log entry is actually output.
 
 ```java
 Logger.trace(() -> compute());
@@ -120,7 +120,7 @@ If a tag is used extensively, an instance of a tagged logger can be held:
 TaggedLogger logger = Logger.tag("SYSTEM");
 ```
 
-Usually the static logger is used for untagged log entries. However, it is also possible to get an untagged logger that works exactly like the static logger:
+Usually, the static logger is used for untagged log entries. However, it is also possible to get an untagged logger that works exactly like the static logger:
 
 ```java
 TaggedLogger logger = Logger.tag(null);

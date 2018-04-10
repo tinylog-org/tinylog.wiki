@@ -1,4 +1,4 @@
-Typically tinylog 2 is configured via a properties file. The properties file should be put directly in the resource directory under the name `tinylog.properties` so that tinylog finds the properties file automatically. In Maven or Gradle projects, the resource directory is usually `src/main/resources`. Additionally a second properties file can be put in `src/test/resources` to have another configuration for tests. Plain IDE projects without any build tools have usually no dedicated resource directory. In this case, `tinylog.properties` can be put directly in the source directory. In plain Eclipse projects, for example, the source directory is usually just `src`.
+Typically tinylog 2 is configured via a properties file. The properties file should be put directly in the resource directory under the name `tinylog.properties` so that tinylog finds the properties file automatically. In Maven or Gradle projects, the resource directory is usually `src/main/resources`. Additionally, a second properties file can be put in `src/test/resources` to have another configuration for tests. Plain IDE projects without any build tools have usually no dedicated resource directory. In this case, `tinylog.properties` can be put directly in the source directory. In plain Eclipse projects, for example, the source directory is usually just `src`.
 
 Example for a simple properties file for writing all log entries with the severity level info and higher to `log.txt`:
 
@@ -132,7 +132,7 @@ locale = en_US
 
 ## Severity Level
 
-tinylog supports five severity levels trace, debug, info, warning and error. Log entries with severity level trace are the least important and with error the most important. Info is the default severity level. This means that only log entries with the severity level info and above (info, warning and error) are output and all other log entries (trace and debug) are ignored. The value `off` disables all kinds of logging.
+tinylog supports five severity levels trace, debug, info, warning, and error. Log entries with the severity level trace are the least important and with error the most important. Info is the default severity level. This means that only log entries with the severity level info and above (info, warning, and error) are output and all other log entries (trace and debug) are ignored. The value `off` disables all kinds of logging.
 
 Example:
 
@@ -163,7 +163,7 @@ writer2.level = info
 
 ## Tags
 
-Writers can be bound to a tag for outputting only log entries with a definied tag. If a writer is bound to a tag, all untagged log entries and log entries with other tags are ignored by this writer.
+Writers can be bound to a tag for outputting only log entries with a defined tag. If a writer is bound to a tag, all untagged log entries and log entries with other tags are ignored by this writer.
 
 Example:
 
@@ -177,7 +177,7 @@ Logger.tag("SYSTEM").info("Hello World!"); // Output
 Logger.info("Hello World!");               // Ignored
 ```
 
-A minus "-" can be used as paceholder for untagged log entries.
+A minus "-" can be used as placeholder for untagged log entries.
 
 Example:
 
