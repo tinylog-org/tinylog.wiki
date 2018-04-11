@@ -240,6 +240,26 @@ writer.format = {level}: {message} # (optional)
 writer.stream = err                # ("err" or "out", optional)
 ```
 
+### File Writer
+
+The file writer writes log entries to a defined file. The only required propertey is `writer.file` for the absolute or relative path to the log file. Optionally, the writing can be buffered. In this case, new log entries are created in a buffer and written to the log file together with a delay. This will be significantly faster, especially in connection with activation of the writing thread.
+
+An already existing log file will be overwritten at startup by default. The append mode can be enabled to have an endless log file that will be continued at startup.
+
+By default, the file writer uses the standard charset of the Java virtual machine. However, it is possible to configure any charset that is supported by the Java virtual machine. Since Java 7, the charsets US-ASCII, ISO-8859-1, UTF-8, and UTF-16 are guaranteed to be available on every implementation of the Java platform.
+
+Example:
+
+```properties
+writer          = file
+writer.level    = debug              # (optional)
+writer.format   = {level}: {message} # (optional)
+writer.file     = log.txt            # (required, absolute or relative path)
+writer.charset  = UTF-8              # (optional)
+writer.append   = true               # (optional, default: false)
+writer.buffered = true               # (optional, default: false)
+```
+
 ## Writing Thread
 
 Writers can be executed in a separate thread. The advantage is that the application itself will not be blocked by slow IO operations. The writing thread is running with low priority and shuts down automatically together with the application.
