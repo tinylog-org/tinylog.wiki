@@ -24,7 +24,7 @@ Example for overriding the severity level:
 java -jar -Dtinylog.writer.level="debug" application.jar
 ```
 
-tinylog can also configured programmatically by using the class `Configuration`. Individual properties can be set or override via `Configuration.set(String key, String value)`. A complete configuration can also be passed as a map via `Configuration.replace(Map<String, String> configuration)`. All properties that have already been set are overwritten. The configuration of tinylog is immutable. When the first log entry is issued, further configuration changes are ignored.
+tinylog can be also configured programmatically by using the class `Configuration`. Individual properties can be set or override via `Configuration.set(String key, String value)`. A complete configuration can also be passed as a map via `Configuration.replace(Map<String, String> configuration)`. All properties that have already been set are overwritten. The configuration of tinylog is immutable. When the first log entry is issued, further configuration changes are ignored.
 
 ## Automatic Shutdown
 
@@ -247,7 +247,7 @@ writer2.level = info
 writer2.file  = log.txt
 ```
 
-The definition of format patterns and severity levels is optional. If not definied, default values will be used.
+The definition of format patterns and severity levels is optional. If not defined, default values will be used.
 
 ### Console Writer
 
@@ -264,7 +264,7 @@ writer.stream = err                # "err" or "out", optional
 
 ### File Writer
 
-The file writer writes log entries to a defined file. The only required propertey is `writer.file` for the absolute or relative path to the log file. Optionally, the writing can be buffered. In this case, new log entries are created in a buffer and written to the log file together with a delay. This will be significantly faster, especially in connection with activation of the writing thread.
+The file writer writes log entries to a defined file. The only required property is `writer.file` for the absolute or relative path to the log file. Optionally, the writing can be buffered. In this case, new log entries are created in a buffer and written to the log file together with a delay. This will be significantly faster, especially in connection with activation of the writing thread.
 
 An already existing log file will be overwritten at startup by default. The append mode can be enabled to have an endless log file that will be continued at startup.
 
