@@ -260,6 +260,48 @@ writer.append   = true               # (optional, default: false)
 writer.buffered = true               # (optional, default: false)
 ```
 
+### JDBC Writer
+
+The JDBC writer inserts log entries into a defined table of a SQL database or a Java EE data source. The only required properties are `writer.url` for the connection URL and `writer.table` for the name of the database table. URLs of Java EE data sources can be configured in the same way as JDBC URLs. tinylog detects on the basis of the URL if it is a data source or JDBC. Username and password must not be to configured for Java EE data sources in tinylog as they are usually already defined in the data source itself.
+
+The fields of the database table have to be mapped to format patterns like `writer.field.LEVEL = {level}` for example. The property name starts always with `writer.field.` and ends with the field name in the database table. In the previous example, the field name would be `LEVEL`. The property value is a usual format pattern. Complex format patterns with multiple placeholders like in `writer.field.MESSAGE = {class}.{method}() {message}` are supported. If a format pattern contains only one placeholder, the curly brackets are optional. For example `writer.field.LEVEL = {level}` and `writer.field.LEVEL = level` are identical.
+
+The most placeholders will be resolved to a string and expect for the mapped field a textual SQL type such as VARCHAR or CLOB. Exceptions are `{date}` which expects TIMESTAMP or DATETIME and `{line}`, `[pid}`, and `{thread-id}` which expect a numeric SQL type such as NUMBER, INT or BIGINT. 
+
+Optionally, inserts can be executed in a batch mode. In this case, new log entries are held in a buffer and inserted into the table together with a delay. This will be significantly faster, especially in connection with activation of the writing thread.
+
+[Prepared statements](https://docs.oracle.com/javase/10/docs/api/java/sql/PreparedStatement.html) are used to avoid security vulnerability by SQL injections. Automatically reestablishing database connections in case of connection losses is supported, but has to be activated explicitly.
+
+Example for JDBC:
+
+```properties
+writer                 = jdbc
+writer.level           = debug                               # (optional)
+writer.url             = jdbc:mysql://localhost:3306/example # (required)
+writer.table           = LOG_ENTRIES                         # (required)
+writer.user            = jeffrey                             # (if required)
+writer.password        = Ya3D_frgTr                          # (if required)
+writer.reconnect       = true                                # (optional, default: false)
+writer.batch           = true                                # (optional, default: false)
+writer.field.TIMESTAMP = date                                # (short for {date})
+writer.field.LEVEL     = level                               # (short for {level})
+writer.field.MESSAGE   = {class}.{method}() {message}
+```
+
+Example for Java EE data source:
+
+```properties
+writer                 = jdbc
+writer.level           = debug                               # (optional)
+writer.url             = java:comp/env/jdbc/ExampleDS        # (required)
+writer.table           = LOG_ENTRIES                         # (required)
+writer.reconnect       = true                                # (optional, default: false)
+writer.batch           = true                                # (optional, default: false)
+writer.field.TIMESTAMP = date                                # (short for {date})
+writer.field.LEVEL     = level                               # (short for {level})
+writer.field.MESSAGE   = {class}.{method}() {message}
+```
+
 ## Writing Thread
 
 Writers can be executed in a separate thread. The advantage is that the application itself will not be blocked by slow IO operations. The writing thread is running with low priority and shuts down automatically together with the application.
