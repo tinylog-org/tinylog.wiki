@@ -45,6 +45,17 @@ Runtime.getRuntime().addShutdownHook(new Thread() {
 });
 ```
 
+## Environment Variables
+
+Properties values can contain placeholders for environment variables. These placeholders will be resolved at runtime automatically. The format of placeholders for environment variables is `${variable}`.
+
+Example:
+
+```properties
+writer      = file
+writer.file = ${HOME}/log.txt
+```
+
 ## Format Pattern
 
 A format pattern describes the format for outputting log entries. The default format pattern for the console writer and all file based writers is `{date} [{thread}] {class}.{method}()\n{level}: {message}`.
@@ -159,6 +170,17 @@ writer1.level = debug
 writer2       = file
 writer2.file  = log.txt
 writer2.level = info
+```
+
+## System Properties
+
+Properties values can contain placeholders for system properties. These placeholders will be resolved at runtime automatically. The format of placeholders for system properties is `#{key}`.
+
+Example:
+
+```properties
+writer        = console
+writer.format = #{user.name}: {message}
 ```
 
 ## Tags
