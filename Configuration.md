@@ -314,6 +314,47 @@ writer.level = trace  # optional
 writer.tag   = {tag}  # optional, default: {class-name}
 ```
 
+### Rolling File Writer
+
+The rolling file writer writes log entries to rolling log files. The log file can be defined as a pattern that will be evaluated at runtime. For example, in the file pattern `writer.file = log.{count}.txt`, the placeholder `{count}` is replaced by a consecutive number. The name of the first log file is `log.0.txt`, the second `log.1.txt` and so on. Besides `{count}` there are `{date}` for the current date and time and `{pid}` for the process ID.
+
+Placeholder  | Description
+:----------- |:------------
+{count}      | Consecutive number, starting with "0"
+{date}       | Current date and time. Optionally there can be a custom date format pattern such as "{date: HH:mm:ss.SSS}". The date format pattern is compatible with [SimpleDateFormat](https://docs.oracle.com/javase/10/docs/api/java/text/SimpleDateFormat.html) and on Java 9 or higher also with [DateTimeFormatter](https://docs.oracle.com/javase/10/docs/api/java/time/format/DateTimeFormatter.html) that supports milliseconds and nanoseconds. The default date format pattern is "yyyy-MM-dd_HH-mm-ss".
+{pid}        | Process ID of the application
+
+Several placeholders can be combined in a file pattern, like for example in `writer.file = /{date:yyyy}/{date:MM}/log-{pid}.{count}`. In this example, the log files are created in a directory with the current year in a subdirectory with the current month. The log file name contains the process ID of the application. Log files with the same process ID are numbered consecutively, for each process ID starting with "0".
+
+When a new log file has to be started can be defined via policies. This can happen daily, after a specified file size and/or at startup. Multiple policies can be combined comma-separated with each other. The default is at startup.
+
+Policies      | Name    | Description
+:-------------|:------- |:------------
+DailyPolicy   | daily   | Starts a new log file daily. The time can be defined in 24-hour clock time format, such as: `daily: 03:00`. The default is at midnight (00:00).
+SizePolicy    | size    | Starts a new log file when the current file would exceed the defined maximum file size. The file size is mandatory. For example, `size: 10mb` would start a new log file when the current file would exceed 10 MB.
+StartupPolicy | startup | Starts a new log file at every startup of the application.
+
+The maximum number of log files that should be kept can be configured via the property `writer.backups`. When the total number of log files exceed the configured number of backups, old log files will be deleted. If nothing has been configured, no log files are deleted. 
+
+Optionally, the writing can be buffered. In this case, new log entries are created in a buffer and written to the log file together with a delay. This will be significantly faster, especially in connection with activation of the writing thread.
+
+By default, the rolling file writer uses the standard charset of the Java virtual machine. However, it is possible to configure any charset that is supported by the Java virtual machine. Since Java 7, the charsets US-ASCII, ISO-8859-1, UTF-8, and UTF-16 are guaranteed to be available on every implementation of the Java platform.
+
+Example:
+
+```properties
+writer          = rolling file
+writer.level    = debug                 # optional
+writer.format   = {level}: {message}    # optional
+writer.file     = log_{count}.txt       # required, absolute or relative path with placeholders
+writer.charset  = UTF-8                 # optional
+writer.buffered = true                  # optional, default: false
+writer.policy   = startup, daily: 03:00 # optional, default: startup
+writer.backups  = 100                   # optional
+```
+
+The rolling file writer can also be used if several instances of an application are to write to log files on the same machine. In this case, it is strongly recommended to include the process ID placeholder `{pid}` in the file path pattern to avoid any concurrent access. Then each process has its own log file.
+
 ## Writing Thread
 
 Writers can be executed in a separate thread. The advantage is that the application itself will not be blocked by slow IO operations. The writing thread is running with low priority and shuts down automatically together with the application.
