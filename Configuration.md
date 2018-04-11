@@ -86,7 +86,7 @@ writer        = console
 writer.format = {{level}:|min-size=8} {message}
 ```
 
-The indentation level of new lines of a multiline message is configurable. Additionally, each tab at the beginning of a line will be replaced by the defined number of spaces.
+The indentation depth of new lines of a multiline message is configurable. Each line will be indented by the defined number of spaces. Additionally, each tab at the beginning of a line will be replaced by the defined number of spaces.
 
 Example:
 
@@ -106,7 +106,7 @@ INFO: Multiple lines
     Another line
 ```
 
-By default, stack trace elements of an exception are indented by a tab. The exception class name and description are not indented. However, a defined indentation level works for exceptions exactly as for multiline messages.
+By default, stack trace elements of an exception are indented by a tab. The exception class name and description are not indented. However, the aboved defined indentation depth works for exceptions exactly as for multiline text messages.
 
 ```java
 Logger.error(exception);
