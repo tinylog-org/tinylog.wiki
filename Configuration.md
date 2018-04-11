@@ -302,6 +302,18 @@ writer.field.LEVEL     = level                               # (short for {level
 writer.field.MESSAGE   = {class}.{method}() {message}
 ```
 
+### Logcat Writer
+
+The logcat writer forwards log entries to Android's native logging system (known as logcat). This writer is only available on Android. By default, tinylog derives the tag automatically from the class name. The simple class name without package is used and stripped to 23 characters if required. 23 characters are the maximum supported length for tags by logcat. The tag is configurable and can be any format pattern.
+
+Example:
+
+```properties
+writer       = logcat
+writer.level = trace  # (optional)
+writer.tag   = {tag}  # (optional, default: {class-name})
+```
+
 ## Writing Thread
 
 Writers can be executed in a separate thread. The advantage is that the application itself will not be blocked by slow IO operations. The writing thread is running with low priority and shuts down automatically together with the application.
