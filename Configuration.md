@@ -355,6 +355,25 @@ writer.backups  = 100                   # optional
 
 The rolling file writer can also be used if several instances of an application are to write to log files on the same machine. In this case, it is strongly recommended to include the process ID placeholder `{pid}` in the file path pattern to avoid any concurrent access. Then each process has its own log file.
 
+### Shared File Writer
+
+The shared file writer writes log entries to a defined file and allows multiple instances of an application to write to the same log file simultaneously without overriding each other. The only required property is `writer.file` for the absolute or relative path to the log file.
+
+An already existing log file will be overwritten at startup of the first instances of the application by default. The append mode can be enabled to have an endless log file that will be continued.
+
+By default, the shared file writer uses the standard charset of the Java virtual machine. However, it is possible to configure any charset that is supported by the Java virtual machine. Since Java 7, the charsets US-ASCII, ISO-8859-1, UTF-8, and UTF-16 are guaranteed to be available on every implementation of the Java platform.
+
+Example:
+
+```properties
+writer          = shared file
+writer.level    = debug              # optional
+writer.format   = {level}: {message} # optional
+writer.file     = log.txt            # required, absolute or relative path
+writer.charset  = UTF-8              # optional
+writer.append   = true               # optional, default: false
+```
+
 ## Writing Thread
 
 Writers can be executed in a separate thread. The advantage is that the application itself will not be blocked by slow IO operations. The writing thread is running with low priority and shuts down automatically together with the application.
