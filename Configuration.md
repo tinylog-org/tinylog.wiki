@@ -235,9 +235,9 @@ Example:
 
 ```properties
 writer        = console
-writer.level  = debug              # (optional)
-writer.format = {level}: {message} # (optional)
-writer.stream = err                # ("err" or "out", optional)
+writer.level  = debug              # optional
+writer.format = {level}: {message} # optional
+writer.stream = err                # "err" or "out", optional
 ```
 
 ### File Writer
@@ -252,12 +252,12 @@ Example:
 
 ```properties
 writer          = file
-writer.level    = debug              # (optional)
-writer.format   = {level}: {message} # (optional)
-writer.file     = log.txt            # (required, absolute or relative path)
-writer.charset  = UTF-8              # (optional)
-writer.append   = true               # (optional, default: false)
-writer.buffered = true               # (optional, default: false)
+writer.level    = debug              # optional
+writer.format   = {level}: {message} # optional
+writer.file     = log.txt            # required, absolute or relative path
+writer.charset  = UTF-8              # optional
+writer.append   = true               # optional, default: false
+writer.buffered = true               # optional, default: false
 ```
 
 ### JDBC Writer
@@ -276,15 +276,15 @@ Example for JDBC:
 
 ```properties
 writer                 = jdbc
-writer.level           = debug                               # (optional)
-writer.url             = jdbc:mysql://localhost:3306/example # (required)
-writer.table           = LOG_ENTRIES                         # (required)
-writer.user            = jeffrey                             # (if required)
-writer.password        = Ya3D_frgTr                          # (if required)
-writer.reconnect       = true                                # (optional, default: false)
-writer.batch           = true                                # (optional, default: false)
-writer.field.TIMESTAMP = date                                # (short for {date})
-writer.field.LEVEL     = level                               # (short for {level})
+writer.level           = debug                               # optional
+writer.url             = jdbc:mysql://localhost:3306/example # required
+writer.table           = LOG_ENTRIES                         # required
+writer.user            = jeffrey                             # if required
+writer.password        = Ya3D_frgTr                          # if required
+writer.reconnect       = true                                # optional, default: false
+writer.batch           = true                                # optional, default: false
+writer.field.TIMESTAMP = date                                # short for {date}
+writer.field.LEVEL     = level                               # short for {level}
 writer.field.MESSAGE   = {class}.{method}() {message}
 ```
 
@@ -292,13 +292,13 @@ Example for Java EE data source:
 
 ```properties
 writer                 = jdbc
-writer.level           = debug                               # (optional)
-writer.url             = java:comp/env/jdbc/ExampleDS        # (required)
-writer.table           = LOG_ENTRIES                         # (required)
-writer.reconnect       = true                                # (optional, default: false)
-writer.batch           = true                                # (optional, default: false)
-writer.field.TIMESTAMP = date                                # (short for {date})
-writer.field.LEVEL     = level                               # (short for {level})
+writer.level           = debug                               # optional
+writer.url             = java:comp/env/jdbc/ExampleDS        # required
+writer.table           = LOG_ENTRIES                         # required
+writer.reconnect       = true                                # optional, default: false
+writer.batch           = true                                # optional, default: false
+writer.field.TIMESTAMP = date                                # short for {date}
+writer.field.LEVEL     = level                               # short for {level}
 writer.field.MESSAGE   = {class}.{method}() {message}
 ```
 
@@ -310,8 +310,8 @@ Example:
 
 ```properties
 writer       = logcat
-writer.level = trace  # (optional)
-writer.tag   = {tag}  # (optional, default: {class-name})
+writer.level = trace  # optional
+writer.tag   = {tag}  # optional, default: {class-name}
 ```
 
 ## Writing Thread
