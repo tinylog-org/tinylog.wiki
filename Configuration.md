@@ -371,7 +371,7 @@ writer.format   = {level}: {message}    # optional
 writer.file     = log_{count}.txt       # required, absolute or relative path with placeholders
 writer.charset  = UTF-8                 # optional
 writer.buffered = true                  # optional, default: false
-writer.policy   = startup, daily: 03:00 # optional, default: startup
+writer.policies = startup, daily: 03:00 # optional, default: startup
 writer.backups  = 100                   # optional
 ```
 
