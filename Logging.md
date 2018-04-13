@@ -104,7 +104,7 @@ Logger.error("Expensive computation: {}", () -> compute());
 
 ## Tags
 
-tinylog supports tags for categorizing log entries. Tags can be output as part of the [format pattern](Configuration#format-pattern) or used to forward log entries to [different writers]([format pattern](Configuration#tags)) for example.
+tinylog supports tags for categorizing log entries. Tags can be output as part of the [format pattern](Configuration#format-pattern) or used to forward log entries to [different writers](Configuration#tags) for example.
 
 ```java
 Logger.tag("SYSTEM").trace("Hello World!");
