@@ -117,7 +117,7 @@ INFO: Multiple lines
     Another line
 ```
 
-By default, stack trace elements of an exception are indented by a tab. The exception class name and description are not indented. However, the above defined indentation depth works for exceptions exactly as for multiline text messages.
+By default, stack trace elements of an exception are indented by a tab. The exception class name and description are not indented. However, the indentation depth defined above would work exactly the same for exceptions as for multiline text messages.
 
 ```java
 Logger.error(exception);
@@ -375,7 +375,7 @@ writer.policies = startup, daily: 03:00 # optional, default: startup
 writer.backups  = 100                   # optional
 ```
 
-The rolling file writer can be also used if several instances of an application writes to log files on the same machine. In this case, it is strongly recommended to include the process ID placeholder `{pid}` in the file path pattern to avoid any concurrent access to same log files. The process ID placeholder ensures that each process has its own log file.
+The rolling file writer can be also used if several instances of an application write to log files on the same machine. In this case, it is strongly recommended to include the process ID placeholder `{pid}` in the file path pattern to avoid any concurrent access to same log files. The process ID placeholder ensures that each process has its own log file.
 
 ### Shared File Writer
 
