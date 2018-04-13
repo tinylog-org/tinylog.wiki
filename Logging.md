@@ -1,6 +1,6 @@
 Unlike other logging frameworks, tinylog has a static logger. Thus, the logger class can be used directly without creating an instance of the logger.
 
-tinylog supports five different severity levels: trace, debug, info, warning, and error. By default, only log entries with the severity level info and higher (info, warning, and error) are output and all other log entries (trace and debug) are ignored. The logging methods are named according to the severity levels (e.g. `Logger.trace()` for trace). An exception is the severity level warning with the associated logging method `Logger.warn()`.
+tinylog supports five different severity levels: trace, debug, info, warning, and error. The logging methods are named according to the severity levels (e.g. `Logger.trace()` for trace). An exception is the severity level warning with the associated logging method `Logger.warn()`. Which severity levels are to be output and which are not is [configurable](Configuration#severity-level).
 
 ## Plain Text
 
@@ -104,7 +104,7 @@ Logger.error("Expensive computation: {}", () -> compute());
 
 ## Tags
 
-tinylog supports tags for categorizing log entries. Tags can, for example, be output as part of the format pattern or used to forward log entries to different writers.
+tinylog supports tags for categorizing log entries. Tags can be output as part of the [format pattern](Configuration#format-pattern) or used to forward log entries to [different writers]([format pattern](Configuration#tags)) for example.
 
 ```java
 Logger.tag("SYSTEM").trace("Hello World!");
@@ -128,7 +128,7 @@ TaggedLogger logger = Logger.tag(null);
 
 ## Context Values
 
-tinylog has a thread-based context for enriching log entries with additional values. Stored values are only visible for the thread, in which this value has been set, and its child threads. These values can be output as part of the format pattern for example.
+tinylog has a thread-based context for enriching log entries with additional values. Stored values are only visible for the thread, in which this value has been set, and its child threads. These values can be output as part of the [format pattern](Configuration#format-pattern) for example.
 
  ```java
 ThreadContext.put("user", name);
