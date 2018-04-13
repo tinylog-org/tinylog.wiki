@@ -28,7 +28,7 @@ tinylog can be also configured programmatically by using the class `Configuratio
 
 ## Automatic Shutdown
 
-By default, tinylog shuts down automatically together with the application. tinylog registers a [shutdown hook](https://docs.oracle.com/javase/10/docs/api/java/lang/Runtime.html#addShutdownHook(java.lang.Thread)) in which all writers are closed and resources are released. If an application uses also [shutdown hooks](https://docs.oracle.com/javase/10/docs/api/java/lang/Runtime.html#addShutdownHook(java.lang.Thread)) and could issue a log entry in a shutdown hook, automatic shutdown has to be disabled and tinylog has to be shut down manually.
+By default, tinylog shuts down automatically together with the application. tinylog registers a shutdown hook in which all writers are closed and resources are released. If an application uses also [shutdown hooks](https://docs.oracle.com/javase/10/docs/api/java/lang/Runtime.html#addShutdownHook(java.lang.Thread)) and could issue a log entry in a shutdown hook, automatic shutdown has to be disabled and tinylog has to be shut down manually.
 
 Example:
 
