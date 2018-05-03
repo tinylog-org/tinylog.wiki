@@ -6,4 +6,4 @@
 
 ---
 
-[tinylog 1.x](http://www.tinylog.org/documentation)
+[tinylog 1.x](https://tinylog.org/documentation)
