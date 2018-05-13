@@ -1,4 +1,4 @@
-1. Download the latest version of tinylog 2.x from [GitHub](https://github.com/pmwmedia/tinylog/releases) and add tinylog-api.jar as well as tinylog-impl.jar to your classpath. If you use a build tool such as Maven or Gradle, you can add both JAR files as [dependencies](http://search.maven.org/#search%7Cga%7C1%7Cg%3A%22org.tinylog%22) instead.
+1. Download the latest version of tinylog 2 from [GitHub](https://github.com/pmwmedia/tinylog/releases) and add `tinylog-api.jar` as well as `tinylog-impl.jar` to your classpath. If you use a build tool such as Maven or Gradle, you can add both JAR files as [dependencies](http://search.maven.org/#search%7Cga%7C1%7Cg%3A%22org.tinylog%22) instead.
 
 2. Add a logging statement to your application:
 
@@ -14,7 +14,7 @@
 	}
 	```
 
-	As you can see, tinylog has a static logger. Therefore, it is not necessary to create an instance of a logger.
+	As you can see, tinylog has a static logger. Therefore, it is not necessary to create an instance of the logger class.
 
 3. When you run this small application, you will see the following output in the console:
 
@@ -32,10 +32,10 @@
 	writer.format = {date: HH:mm:ss.SSS} {level}: {message}
 	```
 
-5. When you now run the application, you will see the following output in the console:
+5. When you run the application now, you will see the following output in the console:
 
 	```
 	18:29:57.382 INFO: Hello World!
 	```
 
-	For a detailed documentation of all configuration parameters, see the [configuration page](Configuration) and for all logging methods, see the [logging page](Logging).
+	For a detailed documentation of all configuration parameters, see the [configuration page](Configuration), and for all logging methods, see the [logging page](Logging).
