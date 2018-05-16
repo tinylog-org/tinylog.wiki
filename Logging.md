@@ -1,6 +1,6 @@
 Unlike other logging frameworks, tinylog has a static logger. Thus, the logger class can be used directly without creating an instance of the logger.
 
-tinylog supports five different severity levels: trace, debug, info, warning, and error. The logging methods are named according to the severity levels (e.g. `Logger.trace()` for trace). An exception is the severity level warning with the associated logging method `Logger.warn()`. Which severity levels are to be output and which are not is [configurable](Configuration#severity-level).
+tinylog supports five different severity levels: trace, debug, info, warn, and error. The logging methods are named according to the severity levels (e.g. `Logger.trace()` for trace). Which severity levels are to be output is [configurable](Configuration#severity-level).
 
 ## Plain Text
 

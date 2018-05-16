@@ -143,7 +143,7 @@ locale = en_US
 
 ## Severity Level
 
-tinylog supports five different severity levels: trace, debug, info, warning, and error. Log entries with the severity level trace are the least important and with error the most important. For example, if `info` is set as severity level, only log entries with the severity level info and above (info, warning, and error) will be output and all other log entries (trace and debug) will be ignored. By default, the severity level `trace` is enabled. This means that log entries with any severity level are output. The value `off` disables all kinds of logging.
+tinylog supports five different severity levels: trace, debug, info, warn, and error. Log entries with the severity level trace are the least important and with error the most important. For example, if `info` is set as severity level, only log entries with the severity level info and above (info, warn, and error) will be output and all other log entries (trace and debug) will be ignored. By default, the severity level `trace` is enabled. This means that log entries with any severity level are output. The value `off` disables all kinds of logging.
 
 Example:
 
