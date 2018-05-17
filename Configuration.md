@@ -217,14 +217,14 @@ Logger.info("Hello World!");               // Output
 
 A writer outputs issued log entries (e.g. to a log file or to the console). All log entries are written to the console by default if no other writer is configured. Out of the box, tinylog contains six different writers.
 
-Writer                                    | Name         | Description
-:---------------------------------------- |:------------ |:------------
-[ConsoleWriter](#console-writer)          | console      | Writes log entries to the console
-[FileWriter](#file-writer)                | file         | Writes log entries to a defined file
-[JdbcWriter](#jdbc-writer)                | jdbc         | Inserts log entries into a SQL database
-[LogcatWriter](#logcat-writer)            | logcat       | Forwards log entries to Android's native logging system
-[RollingFileWriter](#rolling-file-writer) | rolling file | Like _FileWriter_ but uses multiple files by rotating them
-[SharedFileWriter](#shared-file-writer)   | shared file  | Like _FileWriter_ but supports writing of multiple instances of an application to the same file
+Writer                                      | Property Value | Description
+:------------------------------------------ |:-------------- |:------------
+[Console Writer](#console-writer)           | console        | Writes log entries to the console
+[File Writer](#file-writer)                 | file           | Writes log entries to a defined file
+[Jdbc Writer](#jdbc-writer)                 | jdbc           | Inserts log entries into a SQL database
+[Logcat Writer](#logcat-writer)             | logcat         | Forwards log entries to Android's native logging system
+[Rolling File Writer](#rolling-file-writer) | rolling file   | Like _FileWriter_ but uses multiple files by rotating them
+[Shared File Writer](#shared-file-writer)   | shared file    | Like _FileWriter_ but supports writing of multiple instances of an application to the same file
 
 Example:
 
@@ -350,11 +350,11 @@ Multiple placeholders can be combined in a file pattern, like for example in `wr
 
 When a new log file has to be started can be defined via policies. This can happen daily, after a specified file size and/or at startup. Multiple policies can be combined comma-separated with each other. The default is at startup.
 
-Policies      | Name    | Description
-:-------------|:------- |:------------
-DailyPolicy   | daily   | Starts a new log file every day. The time can be defined in 24-hour clock time format, such as: `daily: 03:00`. The default is at midnight (00:00).
-SizePolicy    | size    | Starts a new log file when the current file would exceed the defined maximum file size. The definition of the file size is mandatory. For example, `size: 10mb` would start a new log file when the current file would exceed 10 MB.
-StartupPolicy | startup | Starts a new log file at every startup of the application.
+Policies       | Property Value | Description
+:--------------|:-------------- |:------------
+Daily Policy   | daily          | Starts a new log file every day. The time can be defined in 24-hour clock time format, such as: `daily: 03:00`. The default is at midnight (00:00).
+Size Policy    | size           | Starts a new log file when the current file would exceed the defined maximum file size. The definition of the file size is mandatory. For example, `size: 10mb` would start a new log file when the current file would exceed 10 MB.
+Startup Policy | startup        | Starts a new log file at every startup of the application.
 
 The maximum number of log files that should be kept can be configured via the property `writer.backups`. When the total number of log files exceed the configured number of backups, old log files will be deleted. If nothing has been configured, no log files are deleted. 
 
