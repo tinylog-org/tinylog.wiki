@@ -26,7 +26,7 @@ Logger.warn("Divide {} by {}", a, b);
 Logger.error("Divide {} by {}", a, b);
 ```
 
-Numbers can be formatted by using a [DecimalFormat-compatible pattern](https://docs.oracle.com/javase/10/docs/api/java/text/DecimalFormat.html) within the curly brackets of the pattern.
+Numbers can be formatted by using a [DecimalFormat-compatible pattern](https://docs.oracle.com/javase/10/docs/api/java/text/DecimalFormat.html) within the curly brackets of the placeholder.
 
 ```java
 Logger.trace("Income: {0.00} EUR", amount);
@@ -36,7 +36,7 @@ Logger.warn("Income: {0.00} EUR", amount);
 Logger.error("Income: {0.00} EUR", amount);
 ```
 
-Conditional formatting of numbers is possible by using a [ChoiceFormat-compatible pattern](https://docs.oracle.com/javase/10/docs/api/java/text/ChoiceFormat.html) within the curly brackets of the pattern.
+Conditional formatting of numbers is possible by using a [ChoiceFormat-compatible pattern](https://docs.oracle.com/javase/10/docs/api/java/text/ChoiceFormat.html) within the curly brackets of the placeholder.
 
 ```java
 Logger.trace("There {0#are no files|1#is one file|1<are {} files}", count);
