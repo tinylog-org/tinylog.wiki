@@ -19,7 +19,7 @@ public class SystemOutWriter implements Writer {
 
     private final String delimiter;
 
-    public SystemOutWriter(final Map<String, String> properties) {
+    public SystemOutWriter(Map<String, String> properties) {
         delimiter = properties.getOrDefault("delimiter", "-");
     }
 
