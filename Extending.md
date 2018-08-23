@@ -2,7 +2,7 @@ tinylog is extendable and it is possible to develop custom writers as well as cu
 
 ## Custom Writer
 
-A custom writer simply implements the interface [Writer](https://github.com/pmwmedia/tinylog/blob/v2.0/tinylog-impl/src/main/java/org/tinylog/writers/Writer.java) with its four methods. Potential properties from the configuration are passed as `Map<String, String>`. Therefor, each writer has to provide a public constructor that accepts a string map. The example below shows a simple writer that just outputs all log entries via `System.out`.
+A custom writer simply implements the interface [Writer](https://github.com/pmwmedia/tinylog/blob/v2.0/tinylog-impl/src/main/java/org/tinylog/writers/Writer.java) with its four methods. Potential properties from the configuration are passed as `Map<String, String>`. Therefor, every writer has to provide a public constructor that accepts a string map. The example below shows a simple writer that just outputs all log entries via `System.out`.
 
 ```java
 package org.tinylog.example;
@@ -106,4 +106,59 @@ The class [AbstractFormatPatternWriter](https://github.com/pmwmedia/tinylog/blob
 
 ## Custom Policy
 
-Under construction ...
+A custom policy for the rolling file writer has to implement the interface [Policy](https://github.com/pmwmedia/tinylog/blob/v2.0/tinylog-impl/src/main/java/org/tinylog/policies/Policy.java) with its three methods. A potential argument from the configuration is passed as a string. Therefor, every policy has to provide a public constructor that accepts a string. The example below shows a simple policy that randomly decides whether a the current log file should be continued or or a new one started. The method `continueExistingFile()` is called to determine whether an already existing log file should be continued and `continueCurrentFile()` to determine whether a new log entry can be still written to the current log file. After starting a new log file by any policy, the third method `reset()` will be called.
+
+```java
+package org.tinylog.example;
+
+import java.util.Random;
+
+import org.tinylog.policies.Policy;
+
+public class RandomPolicy implements Policy {
+	
+	private final Random random;
+
+	public RandomPolicy(String argument) {
+		if (argument == null || argument.isEmpty()) {
+			random = new Random();
+		} else {
+			random =  new Random(Long.parseLong(argument));
+		}
+	}
+
+	@Override
+	public boolean continueExistingFile(String path) {
+		return random.nextBoolean();
+	}
+
+	@Override
+	public boolean continueCurrentFile(byte[] entry) {
+		return random.nextBoolean();
+	}
+
+	@Override
+	public void reset() {
+		// Nothing to do
+	}
+
+}
+
+```
+As writers, policies have to be registered as a service for tinylog to find them at runtime. If doesn't exist yet, create the directory `META-INF/services` and inside a text file with the name `org.tinylog.policies.Policy`. In this text file, all custom policies can be input line by line with their fully-qualified class names.
+
+For the policy above, `META-INF/services/org.tinylog.policies.Policy` would looks like this:
+
+```
+org.tinylog.example.RandomPolicy
+```
+
+Now the policy is ready to be used. For using it in a configuration, the name of the policy is derived from the class name. Spaces are inserted between the words and "Policy" disappears at the end. `RandomPolicy` becomes just `random` for example.
+
+Configuration of the new custom policy in `tinylog.properties`:
+
+```properties
+writer           = rolling file
+writer.file      = log.txt
+writer.policies  = random: 42
+```
