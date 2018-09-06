@@ -1,4 +1,4 @@
-Typically tinylog 2 is configured via a properties file. The properties file should be put directly in the resource directory under the name `tinylog.properties` so that tinylog finds the properties file automatically. In Maven or Gradle projects, the resource directory is usually `src/main/resources`. Additionally, a second properties file can be put in `src/test/resources` to have another configuration for tests. Plain IDE projects without any build tools have usually no dedicated resource directory. In this case, `tinylog.properties` can be put directly in the source directory. In plain Eclipse projects, for example, the source directory is usually just `src`.
+Typically tinylog 2 is configured via a properties file. The properties file should be put directly in the resource directory under the name `tinylog.properties` so that tinylog can find the properties file automatically. In Maven or Gradle projects, the resource directory is usually `src/main/resources`. Additionally, a second properties file can be put in `src/test/resources` to have another configuration for tests. Plain IDE projects without any build tools have usually no dedicated resource directory. In this case, `tinylog.properties` can be put directly in the source directory. In plain Eclipse projects, for example, the source directory is usually just `src`.
 
 Example for a simple properties file for writing all log entries with the severity level info and higher to `log.txt`:
 
@@ -28,7 +28,7 @@ tinylog can be also configured programmatically by using the class `Configuratio
 
 ## Automatic Shutdown
 
-By default, tinylog shuts down automatically together with the application. tinylog registers a shutdown hook in which all writers are closed and resources are released. If an application uses also [shutdown hooks](https://docs.oracle.com/javase/10/docs/api/java/lang/Runtime.html#addShutdownHook(java.lang.Thread)) and could issue a log entry in a shutdown hook, automatic shutdown has to be disabled and tinylog has to be shut down manually.
+By default, tinylog shuts down automatically together with the application. tinylog registers a shutdown hook that closes all writers and releases all resources. If an application uses also [shutdown hooks](https://docs.oracle.com/javase/10/docs/api/java/lang/Runtime.html#addShutdownHook(java.lang.Thread)) and issues log entries in these shutdown hooks, automatic shutdown has to be disabled and tinylog has to be shut down manually.
 
 Example:
 
@@ -47,7 +47,7 @@ Runtime.getRuntime().addShutdownHook(new Thread() {
 
 ## Environment Variables
 
-Properties values can contain placeholders for environment variables. These placeholders will be resolved at runtime automatically. The format of placeholders for environment variables is `${variable}`.
+Properties values can contain placeholders for environment variables. These placeholders are resolved at runtime automatically. The format of placeholders for environment variables is `${variable}`.
 
 Example:
 
@@ -97,7 +97,7 @@ writer        = console
 writer.format = {{level}:|min-size=8} {message}
 ```
 
-The indentation depth of new lines of a multiline message is configurable. Each line will be indented by the defined number of spaces. Additionally, each tab at the beginning of a line will be replaced by the defined number of spaces.
+The indentation depth of new lines of a multi-line message is configurable. Each line will be indented by the defined number of spaces. Additionally, each tab at the beginning of a line will be replaced by the defined number of spaces.
 
 Example:
 
@@ -117,7 +117,7 @@ INFO: Multiple lines
     Another line
 ```
 
-By default, stack trace elements of an exception are indented by a tab. The exception class name and description are not indented. However, the indentation depth defined above would work exactly the same for exceptions as for multiline text messages.
+By default, stack trace elements of an exception are indented by a tab. The exception class name and description are not indented. However, the indentation depth defined above works exactly in the same way for exceptions as for multi-line text messages.
 
 ```java
 Logger.error(exception);
@@ -143,7 +143,7 @@ locale = en_US
 
 ## Severity Level
 
-tinylog supports five different severity levels: trace, debug, info, warn, and error. Log entries with the severity level trace are the least important and with error the most important. For example, if `info` is set as severity level, only log entries with the severity level info and above (info, warn, and error) will be output and all other log entries (trace and debug) will be ignored. By default, the severity level `trace` is enabled. This means that log entries with any severity level are output. The value `off` disables all kinds of logging.
+tinylog supports five different severity levels: trace, debug, info, warn, and error. Log entries with the severity level `trace` are the least important and with `error` the most important. For example, if `info` is set as severity level, only log entries with the severity level `info` and above (info, warn, and error) will be output and all other log entries (trace and debug) will be ignored. By default, the severity level `trace` is enabled. This means that log entries with any severity level are output. The value `off` disables all kinds of logging.
 
 Example:
 
@@ -185,7 +185,7 @@ writer.format = #{user.name}: {message}
 
 ## Tags
 
-Writers can be bound to a tag for outputting only log entries with a defined [tag](Logging#tags). If a writer is bound to a tag, all untagged log entries and log entries with other tags are ignored by this writer.
+Writers can be bound to a tag for outputting only log entries with a defined [tag](Logging#tags). If a writer is bound to a tag, all untagged log entries and log entries with other tags will be ignored by this writer.
 
 Example:
 
@@ -215,7 +215,7 @@ Logger.info("Hello World!");               // Output
 
 ## Writers
 
-A writer outputs issued log entries (e.g. to a log file or to the console). All log entries are written to the console by default if no other writer is configured. Out of the box, tinylog contains six different writers.
+A writer outputs issued log entries (e.g. to a log file or to the console). All log entries will be written to the console by default, if no other writer is configured. Out of the box, tinylog contains six different writers.
 
 Writer                                      | Property Value | Description
 :------------------------------------------ |:-------------- |:------------
@@ -223,8 +223,8 @@ Writer                                      | Property Value | Description
 [File Writer](#file-writer)                 | file           | Writes log entries to a defined file
 [Jdbc Writer](#jdbc-writer)                 | jdbc           | Inserts log entries into a SQL database
 [Logcat Writer](#logcat-writer)             | logcat         | Forwards log entries to Android's native logging system
-[Rolling File Writer](#rolling-file-writer) | rolling file   | Like _FileWriter_ but uses multiple files by rotating them
-[Shared File Writer](#shared-file-writer)   | shared file    | Like _FileWriter_ but supports writing of multiple instances of an application to the same file
+[Rolling File Writer](#rolling-file-writer) | rolling file   | Like _File Writer_ but uses multiple files by rotating them
+[Shared File Writer](#shared-file-writer)   | shared file    | Like _File Writer_ but supports writing of multiple instances of an application to the same file
 
 Example:
 
@@ -251,7 +251,7 @@ The definition of [format patterns](#format-pattern) and [severity levels](#seve
 
 ### Console Writer
 
-The console writer is the default writer of tinylog and writes log entries to the console. By default, warnings and errors will be written to the standard error stream ([System.err](http://docs.oracle.com/javase/10/docs/api/java/lang/System.html#err)) and all other severity levels to the standard output stream ([System.out](http://docs.oracle.com/javase/10/docs/api/java/lang/System.html#out)). The streams are configurable. It is possible to output all log entries regardless of the severity level to the same stream.
+The console writer is the default writer of tinylog and writes log entries to the console. By default, warnings and errors will be written to the standard error stream ([System.err](http://docs.oracle.com/javase/10/docs/api/java/lang/System.html#err)) and all other severity levels to the standard output stream ([System.out](http://docs.oracle.com/javase/10/docs/api/java/lang/System.html#out)). The streams are configurable. It is possible to output all log entries to the same stream regardless of their severity level.
 
 Example:
 
@@ -264,11 +264,11 @@ writer.stream = err                # "err" or "out", optional
 
 ### File Writer
 
-The file writer writes log entries to a defined file. The only required property is `writer.file` for the absolute or relative path to the log file. Optionally, the output can be buffered. In this case, new log entries are written to a buffer and output to the log file together with a delay. This will be significantly faster, especially in connection with activation of the [writing thread](#writing-thread).
+The file writer writes log entries to a defined file. The only required property is `writer.file` for the absolute or relative path to a log file. Optionally, the output can be buffered. In this case, new log entries are written to a buffer and output to the log file together with a delay. This will be significantly faster, especially in connection with activation of the [writing thread](#writing-thread).
 
-An already existing log file will be overwritten at startup by default. The append mode can be enabled to have an endless log file that will be continued at startup.
+An already existing log file is overwritten at startup by default. The append mode can be enabled to have an endless log file that is continued at startup.
 
-By default, the file writer uses the standard charset of the Java virtual machine. However, it is possible to configure any charset that is supported by the Java virtual machine. Since Java 7, the charsets US-ASCII, ISO-8859-1, UTF-8, and UTF-16 are guaranteed to be available on every implementation of the Java platform.
+The file writer uses the standard charset of the Java virtual machine by default. However, it is possible to configure any charset that is supported by the current Java virtual machine. Since Java 7, the charsets US-ASCII, ISO-8859-1, UTF-8, and UTF-16 are guaranteed to be available on every implementation of the Java platform.
 
 Example:
 
@@ -284,11 +284,11 @@ writer.buffered = true               # optional, default: false
 
 ### JDBC Writer
 
-The JDBC writer inserts log entries into a defined table of a SQL database or a Java EE data source. For establishing the connection, the properties `writer.url` for the connection URL and `writer.table` for the name of the database table are required. Connection URLs for Java EE data sources and JDBC can be configured in the same way. tinylog detects on the basis of the URL if it is a data source or JDBC. Username and password must not be to configured for Java EE data sources in tinylog as they are usually already defined in the data source itself.
+The JDBC writer inserts log entries into a defined table of a SQL database or a Java EE data source. For establishing the connection, the properties `writer.url` for the connection URL and `writer.table` for the name of the database table are required. Connection URLs for Java EE data sources and JDBC can be configured in the same way. tinylog will detect on the basis of the URL, if it is a data source or JDBC. Username and password must not be to configured for Java EE data sources in tinylog as they are usually already defined in the data source itself.
 
-The fields of the database table have to be mapped to [format patterns](#format-pattern) like `writer.field.LEVEL = {level}` for example. The property name starts always with `writer.field.` and ends with the field name in the database table. In the previous example, the field name would be `LEVEL`. The property value is a usual format pattern. Complex format patterns with multiple placeholders like in `writer.field.MESSAGE = {class}.{method}() {message}` are supported. If a format pattern contains only one placeholder, the curly brackets are optional. For example `writer.field.LEVEL = {level}` and `writer.field.LEVEL = level` are identical.
+The fields of a database table have to be mapped to [format patterns](#format-pattern) like `writer.field.LEVEL = {level}` for example. The property name starts always with `writer.field.` and ends with the field name in the database table. In the previous example, the field name would be `LEVEL`. The property value can be a usual format pattern. Complex format patterns with multiple placeholders like in `writer.field.MESSAGE = {class}.{method}() {message}` are supported. If a format pattern contains only one placeholder, the curly brackets are optional. For example `writer.field.LEVEL = {level}` and `writer.field.LEVEL = level` are identical.
 
-The most placeholders will be resolved to a string and expect for the mapped field a textual SQL type such as VARCHAR or CLOB. Exceptions are `{date}` which expects TIMESTAMP or DATETIME and `{line}`, `{pid}`, and `{thread-id}` which expect a numeric SQL type such as NUMBER, INT or BIGINT. 
+The most placeholders are resolved to a string and expect for the mapped field a textual SQL type such as VARCHAR or CLOB. Exceptions are `{date}` which expects TIMESTAMP or DATETIME and `{line}`, `{pid}`, and `{thread-id}` which expect a numeric SQL type such as NUMBER, INT or BIGINT. 
 
 Optionally, inserts can be executed in a batch mode. In this case, new log entries are held in a buffer and are inserted into the table together with a delay. This will be significantly faster, especially in connection with activation of the [writing thread](#writing-thread).
 
@@ -301,8 +301,8 @@ writer                 = jdbc
 writer.level           = debug                               # optional
 writer.url             = jdbc:mysql://localhost:3306/example # required
 writer.table           = LOG_ENTRIES                         # required
-writer.user            = jeffrey                             # if required
-writer.password        = Ya3D_frgTr                          # if required
+writer.user            = jeffrey                             # if required by database
+writer.password        = Ya3D_frgTr                          # if required by database
 writer.reconnect       = true                                # optional, default: false
 writer.batch           = true                                # optional, default: false
 writer.field.TIMESTAMP = date                                # short for {date}
@@ -326,7 +326,7 @@ writer.field.MESSAGE   = {class}.{method}() {message}
 
 ### Logcat Writer
 
-The logcat writer forwards log entries to Android's native logging system (known as logcat). This writer is only available on Android. By default, tinylog derives the tag automatically from the class name. The simple class name without package is used and stripped to 23 characters if required. 23 characters are the maximum supported length for tags by logcat. The tag is configurable and can be any [format pattern](#format-pattern).
+The logcat writer forwards log entries to Android's native logging system (known as logcat). This writer is only available on Android. By default, tinylog derives the tag automatically from the class name. The simple class name without package is used and stripped to 23 characters if too long as 23 characters are the maximum supported length for tags by logcat. The tag is configurable and any [format pattern](#format-pattern) can be used.
 
 Example:
 
@@ -353,14 +353,14 @@ When a new log file has to be started can be defined via policies. This can happ
 Policies       | Property Value | Description
 :--------------|:-------------- |:------------
 Daily Policy   | daily          | Starts a new log file every day. The time can be defined in 24-hour clock time format, such as: `daily: 03:00`. The default is at midnight (00:00).
-Size Policy    | size           | Starts a new log file when the current file would exceed the defined maximum file size. The definition of the file size is mandatory. For example, `size: 10mb` would start a new log file when the current file would exceed 10 MB.
+Size Policy    | size           | Starts a new log file when the current file exceeds the defined maximum file size. The definition of the file size is mandatory. For example, `size: 10mb` would start a new log file when the current exceeds 10 MB.
 Startup Policy | startup        | Starts a new log file at every startup of the application.
 
-The maximum number of log files that should be kept can be configured via the property `writer.backups`. When the total number of log files exceed the configured number of backups, old log files will be deleted. If nothing has been configured, no log files are deleted. 
+The maximum number of log files that should be kept can be configured via the property `writer.backups`. When the total number of log files exceed the configured number of backups, old log files will be deleted. If nothing has been configured, no log files will be deleted. 
 
 Optionally, the output can be buffered. In this case, new log entries are written to a buffer and output to the log file together with a delay. This will be significantly faster, especially in connection with activation of the [writing thread](#writing-thread).
 
-By default, the rolling file writer uses the standard charset of the Java virtual machine. However, it is possible to configure any charset that is supported by the Java virtual machine. Since Java 7, the charsets US-ASCII, ISO-8859-1, UTF-8, and UTF-16 are guaranteed to be available on every implementation of the Java platform.
+The rolling file writer uses the standard charset of the Java virtual machine by default. However, it is possible to configure any charset that is supported by the current Java virtual machine. Since Java 7, the charsets US-ASCII, ISO-8859-1, UTF-8, and UTF-16 are guaranteed to be available on every implementation of the Java platform.
 
 Example:
 
@@ -375,15 +375,15 @@ writer.policies = startup, daily: 03:00 # optional, default: startup
 writer.backups  = 100                   # optional
 ```
 
-The rolling file writer can be also used if several instances of an application write to log files on the same machine. In this case, it is strongly recommended to include the process ID placeholder `{pid}` in the file path pattern to avoid any concurrent access to same log files. The process ID placeholder ensures that each process has its own log file.
+The rolling file writer can be also used if several instances of an application should write to log files on the same machine. In this case, it is strongly recommended to include the process ID placeholder `{pid}` in the file path pattern to avoid any concurrent access to the same log files. The process ID placeholder ensures that each process has its own log file.
 
 ### Shared File Writer
 
 The shared file writer writes log entries to a defined file and allows multiple instances of an application to write to the same log file simultaneously without overriding each other. The only required property is `writer.file` for the absolute or relative path to the log file.
 
-An already existing log file will be overwritten at startup of the first instance of the application by default. All later instances share the log file with the first instance without overwriting the file. The append mode can be enabled to have an endless log file that will be always continued and not overwritten at startup of the first instance.
+By default, an already existing log file is overwritten at startup of the first instance of the application. All later instances share the log file with the first instance without overwriting the file. The append mode can be enabled to have an endless log file that will be always continued and never overwritten at startup of the first instance.
 
-By default, the shared file writer uses the standard charset of the Java virtual machine. However, it is possible to configure any charset that is supported by the Java virtual machine. Since Java 7, the charsets US-ASCII, ISO-8859-1, UTF-8, and UTF-16 are guaranteed to be available on every implementation of the Java platform.
+The shared file writer uses the standard charset of the Java virtual machine by default. However, it is possible to configure any charset that is supported by the current Java virtual machine. Since Java 7, the charsets US-ASCII, ISO-8859-1, UTF-8, and UTF-16 are guaranteed to be available on every implementation of the Java platform.
 
 Example:
 

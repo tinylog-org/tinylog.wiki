@@ -1,6 +1,4 @@
-Unlike other logging frameworks, tinylog has a static logger. Thus, the logger class can be used directly without creating an instance of the logger.
-
-tinylog supports five different severity levels: trace, debug, info, warn, and error. The logging methods are named according to the severity levels (e.g. `Logger.trace()` for trace). Which severity levels are to be output is [configurable](Configuration#severity-level).
+Unlike other logging frameworks, tinylog has a static logger. Thus, the logger class can be used directly without creating an instance of the logger. tinylog supports five different severity levels: trace, debug, info, warn, and error. The logging methods are named according to the severity levels (e.g. `Logger.trace()` for trace). Which severity levels should be output is [configurable](Configuration#severity-level).
 
 ## Plain Text
 
@@ -26,7 +24,7 @@ Logger.warn("Divide {} by {}", a, b);
 Logger.error("Divide {} by {}", a, b);
 ```
 
-Numbers can be formatted by using a [DecimalFormat-compatible pattern](https://docs.oracle.com/javase/10/docs/api/java/text/DecimalFormat.html) within the curly brackets of the placeholder.
+Numbers can be formatted by using a [DecimalFormat-compatible pattern](https://docs.oracle.com/javase/10/docs/api/java/text/DecimalFormat.html) within the curly brackets of a placeholder.
 
 ```java
 Logger.trace("Income: {0.00} EUR", amount);
@@ -36,7 +34,7 @@ Logger.warn("Income: {0.00} EUR", amount);
 Logger.error("Income: {0.00} EUR", amount);
 ```
 
-Conditional formatting of numbers is possible by using a [ChoiceFormat-compatible pattern](https://docs.oracle.com/javase/10/docs/api/java/text/ChoiceFormat.html) within the curly brackets of the placeholder.
+Conditional formatting of numbers is possible by using a [ChoiceFormat-compatible pattern](https://docs.oracle.com/javase/10/docs/api/java/text/ChoiceFormat.html) within the curly brackets of a placeholder.
 
 ```java
 Logger.trace("There {0#are no files|1#is one file|1<are {} files}", count);
@@ -48,7 +46,7 @@ Logger.error("There {0#are no files|1#is one file|1<are {} files}", count);
 
 ## Objects
 
-For performance reasons, objects should never be logged by calling the `toString()` method. tinylog has its own method to log objects, which only calls the `toString()` method if a log entry is actually output.
+For performance reasons, objects should never be logged by calling directly the `toString()` method. tinylog has its own method to log objects, which only calls the `toString()` method if a log entry is actually output.
 
 ```java
 Logger.trace(LocalDate.now());
@@ -70,7 +68,7 @@ Logger.warn(ex);
 Logger.error(ex);
 ```
 
-In tinylog, exceptions are always the first argument and are passed before a message or other arguments.
+In tinylog, exceptions are always the first argument and passed before a message or other arguments.
 
 ```java
 Logger.trace(ex, "Cannot divide {} by {}", a, b);
@@ -82,7 +80,7 @@ Logger.error(ex, "Cannot divide {} by {}", a, b);
 
 ## Lazy Logging
 
-Sometimes a message or an argument has to be computed specifically for logging. For expensive computations, lazy logging with lambda expressions is recommended as they will be only evaluated if a log entry is actually output.
+Sometimes a message or an argument has to be computed specifically for logging. For expensive computations, lazy logging with lambda expressions is recommended as these will be only evaluated if a log entry is actually output.
 
 ```java
 Logger.trace(() -> compute());
@@ -120,7 +118,7 @@ If a tag is used extensively, an instance of a tagged logger can be held:
 TaggedLogger logger = Logger.tag("SYSTEM");
 ```
 
-Usually, the static logger is used for untagged log entries. However, it is also possible to get an untagged logger that works exactly like the static logger:
+Usually, the static logger is used for issuing untagged log entries. However, it is also possible to get an untagged logger instance that works exactly like the static logger:
 
 ```java
 TaggedLogger logger = Logger.tag(null);
@@ -128,7 +126,7 @@ TaggedLogger logger = Logger.tag(null);
 
 ## Context Values
 
-tinylog has a thread-based context for enriching log entries with additional values. Stored values are only visible for the thread, in which this value has been set, and its child threads. These values can be output as part of the [format pattern](Configuration#format-pattern) for example.
+tinylog has a thread-based context for enriching log entries with additional values. Stored values are only visible for the thread, in which a value has been set, and its child threads. Context values can be output as part of the [format pattern](Configuration#format-pattern) for example.
 
  ```java
 ThreadContext.put("user", name);
