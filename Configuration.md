@@ -8,7 +8,7 @@ writer.file  = log.txt
 writer.level = info
 ```
 
-If the properties file has another name than `tinylog.properties` or is stored somewhere else in the classpath or on the filesystem, the path can be passed via the system property `tinylog.configuration`.
+If the properties file has another name than `tinylog.properties` or is stored somewhere else in the classpath or on the file system, the path can be passed via the system property `tinylog.configuration`.
 
 Example:
 
