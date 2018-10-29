@@ -1,4 +1,4 @@
-tinylog is extendable and it is possible to develop custom writers as well as custom policies. How this works, what has to be considered, and what possibilities are there, is explained by means of examples.
+tinylog is extendable, and it is possible to develop custom writers as well as custom policies. How this works, what has to be considered, and what are the possibilities, are explained by means of examples.
 
 ## Custom Writer
 
@@ -46,15 +46,15 @@ public class SystemOutWriter implements Writer {
 }
 ```
 
-Writers have to be registered as a service so that tinylog can find them at runtime. If doesn't exist yet, create the directory `META-INF/services` and inside a text file with the name `org.tinylog.writers.Writer`. In this text file, all custom writers can be input line by line with their fully-qualified class names.
+Writers have to be registered as a service so that tinylog can find them at runtime. If it does not yet exist, create the directory `META-INF/services` and insert a text file with the name `org.tinylog.writers.Writer`. In this text file, all custom writers can be input line by line with their fully-qualified class names.
 
-For the writer above, `META-INF/services/org.tinylog.writers.Writer` would look like this:
+For the writer, `META-INF/services/org.tinylog.writers.Writer` would look like this:
 
 ```
 org.tinylog.example.SystemOutWriter
 ```
 
-Now the writer is ready to be used. For using it in a configuration, the name of the writer is derived from the class name. Spaces are inserted between the words and "Writer" disappears at the end. `SystemOutWriter` becomes `system out` for example.
+Now the writer is ready to be used. To use it in a configuration, the name of the writer is derived from the class name. Spaces are inserted between the words, and "Writer" disappears at the end. Hence, `SystemOutWriter` becomes `system out`.
 
 Configuration of the new custom writer in `tinylog.properties`:
 
@@ -63,7 +63,7 @@ writer           = system out
 writer.delimiter = ::
 ```
 
-Instead of defining only a delimiter for the output of log entries, the output should be usually completely freely configurable as a format pattern. The class [AbstractFormatPatternWriter](https://github.com/pmwmedia/tinylog/blob/v2.0/tinylog-impl/src/main/java/org/tinylog/writers/AbstractFormatPatternWriter.java) provides this functionality out of the box and also computes all required log entry values automatically. This simplifies the implementation of the writer above with support for format patterns.
+Instead of only defining a delimiter for the output of log entries, the output should usually be completely freely configurable as a format pattern. The class [AbstractFormatPatternWriter](https://github.com/pmwmedia/tinylog/blob/v2.0/tinylog-impl/src/main/java/org/tinylog/writers/AbstractFormatPatternWriter.java) provides this functionality out of the box, and also computes all required log entry values automatically. This simplifies the implementation of the writer with support for format patterns.
 
 ```java
 package org.tinylog.example;
@@ -102,11 +102,11 @@ writer           = system out
 writer.format    = {level} :: {message}
 ```
 
-The class [AbstractFormatPatternWriter](https://github.com/pmwmedia/tinylog/blob/v2.0/tinylog-impl/src/main/java/org/tinylog/writers/AbstractFormatPatternWriter.java) provides also utility methods to write log entries to files. A good example is the [FileWriter](https://github.com/pmwmedia/tinylog/blob/v2.0/tinylog-impl/src/main/java/org/tinylog/writers/FileWriter.java) for understanding how to write log entries to files in a simple and safe way by using the tinylog framework. 
+The class [AbstractFormatPatternWriter](https://github.com/pmwmedia/tinylog/blob/v2.0/tinylog-impl/src/main/java/org/tinylog/writers/AbstractFormatPatternWriter.java) also provides utility methods to write log entries to files. A good example is the [FileWriter](https://github.com/pmwmedia/tinylog/blob/v2.0/tinylog-impl/src/main/java/org/tinylog/writers/FileWriter.java) for understanding how to write log entries to files in a simple and safe way, by using the tinylog framework. 
 
 ## Custom Policy
 
-A custom policy for the rolling file writer simply has to implement the interface [Policy](https://github.com/pmwmedia/tinylog/blob/v2.0/tinylog-impl/src/main/java/org/tinylog/policies/Policy.java) with its three methods. A potential argument from the configuration is passed as a string. Therefore, every policy has to provide a public constructor that accepts a string. The example below shows a simple policy that randomly decides whether the current log file should be continued or a new one started. The method `continueExistingFile()` is called to determine whether an already existing log file should be continued and `continueCurrentFile()` to determine whether a new log entry can be still written to the current log file. After starting a new log file by any policy, the third method `reset()` is called.
+A custom policy for the rolling file writer simply has to implement the interface [Policy](https://github.com/pmwmedia/tinylog/blob/v2.0/tinylog-impl/src/main/java/org/tinylog/policies/Policy.java) with its three methods. A potential argument from the configuration is passed as a string. Therefore, every policy has to provide a public constructor that accepts a string. The example below illustrates a simple policy that randomly decides whether the current log file should be continued, or a new one started. The method `continueExistingFile()` is called to determine whether an already existing log file should be continued, and `continueCurrentFile()` to determine whether a new log entry can be still written to the current log file. After starting a new log file by any policy, the third method `reset()` is called.
 
 ```java
 package org.tinylog.example;
@@ -145,15 +145,15 @@ public class RandomPolicy implements Policy {
 }
 ```
 
-Just like writers, policies have to be registered as a service so that tinylog can find them at runtime. If doesn't exist yet, create the directory `META-INF/services` and inside a text file with the name `org.tinylog.policies.Policy`. In this text file, all custom policies can be input line by line with their fully-qualified class names.
+Just like writers, policies have to be registered as a service so that tinylog can find them at runtime. If it does not yet exist, create the directory `META-INF/services` and insert a text file with the name `org.tinylog.policies.Policy`. In this text file, all custom policies can be input line by line with their fully-qualified class names.
 
-For the policy above, `META-INF/services/org.tinylog.policies.Policy` would look like this:
+For the policy, `META-INF/services/org.tinylog.policies.Policy` would look like this:
 
 ```
 org.tinylog.example.RandomPolicy
 ```
 
-Now the policy is ready to be used. For using it in a configuration, the name of the policy is derived from the class name. Spaces are inserted between the words and "Policy" disappears at the end. `RandomPolicy` becomes just `random` for example.
+Now the policy is ready to be used. To use it in a configuration, the name of the policy is derived from the class name. Spaces are inserted between the words and "Policy" disappears at the end. Hence, `RandomPolicy` becomes just `random`.
 
 Configuration of the new custom policy in `tinylog.properties`:
 
