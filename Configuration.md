@@ -8,7 +8,7 @@ writer.file  = log.txt
 writer.level = info
 ```
 
-If the properties file has a name other than `tinylog.properties` or is stored somewhere else in the classpath or on the file system, the path can be passed via the system property `tinylog.configuration`.
+If the properties file has a name other than `tinylog.properties`, or is stored somewhere else in the classpath or on the file system, the path can be passed via the system property `tinylog.configuration`.
 
 Example:
 
@@ -143,7 +143,7 @@ locale = en_US
 
 ## Severity Level
 
-tinylog supports five different severity levels: trace, debug, info, warn, and error. Log entries with the severity level `trace` are the least important and those with `error` the most important. For example, if `info` is set as severity level, only log entries with the severity level `info` and above (info, warn, and error) will be output, while all other log entries (trace and debug) will be ignored. By default, the severity level `trace` is enabled. This means that log entries with any severity level are output. The value `off` disables all kinds of logging.
+tinylog supports five different severity levels: trace, debug, info, warn, and error. Log entries with the severity level `trace` are the least important, and those with `error` the most important. For example, if `info` is set as severity level, only log entries with the severity level `info` and above (info, warn, and error) will be output, while all other log entries (trace and debug) will be ignored. By default, the severity level `trace` is enabled. This means that log entries with any severity level are output. The value `off` disables all kinds of logging.
 
 Example:
 
@@ -251,7 +251,7 @@ The definition of [format patterns](#format-pattern) and [severity levels](#seve
 
 ### Console Writer
 
-The console writer is the default writer of tinylog, and writes log entries to the console. By default, warnings and errors are written to the standard error stream ([System.err](http://docs.oracle.com/javase/10/docs/api/java/lang/System.html#err)), and all other severity levels to the standard output stream ([System.out](http://docs.oracle.com/javase/10/docs/api/java/lang/System.html#out)). TThe streams are configurable, and it is possible to output all log entries to the same stream, regardless of their severity level.
+The console writer is the default writer of tinylog, and writes log entries to the console. By default, warnings and errors are written to the standard error stream ([System.err](http://docs.oracle.com/javase/10/docs/api/java/lang/System.html#err)), and all other severity levels to the standard output stream ([System.out](http://docs.oracle.com/javase/10/docs/api/java/lang/System.html#out)). The streams are configurable, and it is possible to output all log entries to the same stream, regardless of their severity level.
 
 Example:
 
@@ -346,7 +346,7 @@ Placeholder  | Description
 {date}       | Current date and time. Optionally there can be a custom date format pattern such as "{date: HH:mm:ss.SSS}". The date format pattern is compatible with [SimpleDateFormat](https://docs.oracle.com/javase/10/docs/api/java/text/SimpleDateFormat.html) and on Java 9 (or higher), also with [DateTimeFormatter](https://docs.oracle.com/javase/10/docs/api/java/time/format/DateTimeFormatter.html) that supports milliseconds and nanoseconds. The default date format pattern is "yyyy-MM-dd_HH-mm-ss".
 {pid}        | Process ID of the application
 
-Multiple placeholders can be combined in a file pattern, as example in `writer.file = /{date:yyyy}/{date:MM}/log-{pid}.{count}`. Here, the log files are created in a directory with the current year in a subdirectory with the current month. The log file name contains the process ID of the application. Log files with the same process ID are numbered consecutively for each process ID, starting with "0".
+Multiple placeholders can be combined in a file pattern, for example in `writer.file = /{date:yyyy}/{date:MM}/log-{pid}.{count}`. Here, the log files are created in a directory with the current year in a subdirectory with the current month. The log file name contains the process ID of the application. Log files with the same process ID are numbered consecutively for each process ID, starting with "0".
 
 When a new log file has to be started, it can be defined via policies. This can happen daily, after a specified file size and/or at startup. Multiple policies can be combined comma-separated with each other. The default is at startup.
 

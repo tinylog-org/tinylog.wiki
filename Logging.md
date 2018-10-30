@@ -1,4 +1,4 @@
-Unlike other logging frameworks, tinylog has a static logger. Thus, the logger class can be used directly without creating an instance of the logger. tinylog supports five different severity levels: trace, debug, info, warn, and error. The logging methods are named according to the severity levels (for example `Logger.trace()` for trace). Which severity levels should be output is [configurable](Configuration#severity-level).
+Unlike other logging frameworks, tinylog has a static logger. Thus, the logger class can be used directly without creating an instance of the logger. tinylog supports five different severity levels: trace, debug, info, warn, and error. The logging methods are named according to the severity levels (for example, `Logger.trace()` for trace). Which severity levels should be output is [configurable](Configuration#severity-level).
 
 ## Plain Text
 
@@ -102,7 +102,7 @@ Logger.error("Expensive computation: {}", () -> compute());
 
 ## Tags
 
-tinylog supports tags for categorizing log entries. For example, tags can be output as part of the [format pattern](Configuration#format-pattern) or used to forward log entries to [different writers](Configuration#tags).
+tinylog supports tags for categorizing log entries. For example, tags can be output as part of the [format pattern](Configuration#format-pattern), or used to forward log entries to [different writers](Configuration#tags).
 
 ```java
 Logger.tag("SYSTEM").trace("Hello World!");
@@ -132,7 +132,7 @@ tinylog has a thread-based context for enriching log entries with additional val
 ThreadContext.put("user", name);
 ```
 
-Stored values are present as long as they are not explicitly removed. Therefore, the thread context should be cleared before a thread is returned to a thread pool. This is not necessary for threads that are not reused.
+Stored values are present, provided they are not explicitly removed. Therefore, the thread context should be cleared before a thread is returned to a thread pool. This is not necessary for threads that are not reused.
 
  ```java
 ThreadContext.clear();
