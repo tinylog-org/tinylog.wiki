@@ -32,7 +32,7 @@
 	writer.format = {date: HH:mm:ss.SSS} {level}: {message}
 	```
 
-5. When you run the application now, you will see the following output in the console:
+5. When you run the application, you will now see the following output in the console:
 
 	```
 	18:29:57.382 INFO: Hello World!

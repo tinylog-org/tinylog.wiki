@@ -338,7 +338,7 @@ writer.tag   = {tag}  # optional, default: {class-name}
 
 ### Rolling File Writer
 
-The rolling file writer writes log entries to rolling log files. The log file can be defined as a pattern that will be resolved at runtime. For example, in the file pattern `writer.file = log.{count}.txt`, the placeholder `{count}` is replaced by a consecutive number. The name of the first log file is `log.0.txt`, the second `log.1.txt`, and so on. Besides `{count}` there are `{date}` for the current date and time and `{pid}` for the process ID.
+The rolling file writer writes log entries to rolling log files. The log file can be defined as a pattern that will be resolved at runtime. For example, in the file pattern `writer.file = log.{count}.txt`, the placeholder `{count}` is replaced by a consecutive number. The name of the first log file is `log.0.txt`, the second log file is `log.1.txt`, and so on. Besides `{count}` there are `{date}` for the current date and time and `{pid}` for the process ID.
 
 Placeholder  | Description
 :----------- |:------------
