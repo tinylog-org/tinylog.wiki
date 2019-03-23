@@ -125,11 +125,11 @@ Logger.error { compute() }
 Lazy messages in Scala:
 
 ```scala
-Logger.trace(() => compute());
-Logger.debug(() => compute());
-Logger.info(() => compute());
-Logger.warn(() => compute());
-Logger.error(() => compute());
+Logger.trace(() => compute())
+Logger.debug(() => compute())
+Logger.info(() => compute())
+Logger.warn(() => compute())
+Logger.error(() => compute())
 ```
 
 Lambda expressions can also be passed as arguments for a text with "{}" placeholders:
@@ -145,21 +145,21 @@ Logger.error("Expensive computation: {}", () -> compute());
 Lazy expressions in Kotlin:
 
 ```kotlin
-Logger.trace("Expensive computation: {}", { compute() });
-Logger.debug("Expensive computation: {}", { compute() });
-Logger.info("Expensive computation: {}", { compute() });
-Logger.warn("Expensive computation: {}", { compute() });
-Logger.error("Expensive computation: {}", { compute() });
+Logger.trace("Expensive computation: {}", { compute() })
+Logger.debug("Expensive computation: {}", { compute() })
+Logger.info("Expensive computation: {}", { compute() })
+Logger.warn("Expensive computation: {}", { compute() })
+Logger.error("Expensive computation: {}", { compute() })
 ```
 
 Lazy expressions in Scala:
 
 ```scala
-Logger.trace("Expensive computation: {}", () => compute());
-Logger.debug("Expensive computation: {}", () => compute());
-Logger.info("Expensive computation: {}", () => compute());
-Logger.warn("Expensive computation: {}", () => compute());
-Logger.error("Expensive computation: {}", () => compute());
+Logger.trace("Expensive computation: {}", () => compute())
+Logger.debug("Expensive computation: {}", () => compute())
+Logger.info("Expensive computation: {}", () => compute())
+Logger.warn("Expensive computation: {}", () => compute())
+Logger.error("Expensive computation: {}", () => compute())
 ```
 
 ## Tags
