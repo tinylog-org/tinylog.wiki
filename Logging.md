@@ -1,5 +1,7 @@
 Unlike other logging frameworks, tinylog has a static logger. Thus, the logger class can be used directly without creating an instance of the logger. tinylog supports five different severity levels: trace, debug, info, warn, and error. The logging methods are named according to the severity levels (for example, `Logger.trace()` for trace). Which severity levels should be output is [configurable](Configuration#severity-level).
 
+The class name of tinylog's static logger is `org.tinylog.Logger`. Addionally, there are `org.tinylog.kotlin.Logger` for Kotlin and `org.tinylog.scala.Logger` for Scala respectively. Both loggers are reimplentations of `org.tinylog.Logger` for supporting enhanced features of both languages.
+
 ## Plain Text
 
 The most common logging method is probably the plain text output:
@@ -22,6 +24,26 @@ Logger.debug("Divide {} by {}", a, b);
 Logger.info("Divide {} by {}", a, b);
 Logger.warn("Divide {} by {}", a, b);
 Logger.error("Divide {} by {}", a, b);
+```
+
+In Kotlin, string templates can be passed as lambda to ensure lazy evaluation.
+
+```kotlin
+Logger.trace { "Divide $a by $b" }
+Logger.debug { "Divide $a by $b" }
+Logger.info { "Divide $a by $b" }
+Logger.warn { "Divide $a by $b" }
+Logger.error { "Divide $a by $b" }
+```
+
+In Scala, tinylog uses macros to ensure lazy string interpolation. Thus, strings with embedded variables can passed like static strings.
+
+```scala
+Logger.trace(s"Divide $a by $b")
+Logger.debug(s"Divide $a by $b")
+Logger.info(s"Divide $a by $b")
+Logger.warn(s"Divide $a by $b")
+Logger.error(s"Divide $a by $b")
 ```
 
 Numbers can be formatted by using a [DecimalFormat-compatible pattern](https://docs.oracle.com/javase/10/docs/api/java/text/DecimalFormat.html) within the curly brackets of a placeholder.
@@ -90,6 +112,26 @@ Logger.warn(() -> compute());
 Logger.error(() -> compute());
 ```
 
+Lazy messages in Kotlin:
+
+```kotlin
+Logger.trace { compute() }
+Logger.debug { compute() }
+Logger.info { compute() }
+Logger.warn { compute() }
+Logger.error { compute() }
+```
+
+Lazy messages in Scala:
+
+```scala
+Logger.trace(() => compute());
+Logger.debug(() => compute());
+Logger.info(() => compute());
+Logger.warn(() => compute());
+Logger.error(() => compute());
+```
+
 Lambda expressions can also be passed as arguments for a text with "{}" placeholders:
 
 ```java
@@ -98,6 +140,26 @@ Logger.debug("Expensive computation: {}", () -> compute());
 Logger.info("Expensive computation: {}", () -> compute());
 Logger.warn("Expensive computation: {}", () -> compute());
 Logger.error("Expensive computation: {}", () -> compute());
+```
+
+Lazy expressions in Kotlin:
+
+```kotlin
+Logger.trace("Expensive computation: {}", { compute() });
+Logger.debug("Expensive computation: {}", { compute() });
+Logger.info("Expensive computation: {}", { compute() });
+Logger.warn("Expensive computation: {}", { compute() });
+Logger.error("Expensive computation: {}", { compute() });
+```
+
+Lazy expressions in Scala:
+
+```scala
+Logger.trace("Expensive computation: {}", () => compute());
+Logger.debug("Expensive computation: {}", () => compute());
+Logger.info("Expensive computation: {}", () => compute());
+Logger.warn("Expensive computation: {}", () => compute());
+Logger.error("Expensive computation: {}", () => compute());
 ```
 
 ## Tags
