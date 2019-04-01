@@ -327,14 +327,14 @@ writer.field.MESSAGE   = {class}.{method}() {message}
 
 ### Logcat Writer
 
-The logcat writer forwards log entries to Android's native logging system (known as logcat). This writer is only available on Android. By default, tinylog derives the tag automatically from the class name. The simple class name without package is used and stripped to 23 characters if too long. This is because 23 characters are the maximum supported length for tags by logcat. The tag is configurable, and any [format pattern](#format-pattern) can be used.
+The logcat writer forwards log entries to Android's native logging system (known as logcat). This writer is only available on Android. By default, tinylog derives the tag name automatically from the class name. The simple class name without package is used and stripped to 23 characters if too long. This is because 23 characters are the maximum supported length for tag names by logcat. The tag name is configurable, and any [format pattern](#format-pattern) can be used.
 
 Example:
 
 ```properties
-writer       = logcat
-writer.level = trace  # optional
-writer.tag   = {tag}  # optional, default: {class-name}
+writer         = logcat
+writer.level   = trace  # optional
+writer.tagname = {tag}  # optional, default: {class-name}
 ```
 
 ### Rolling File Writer
