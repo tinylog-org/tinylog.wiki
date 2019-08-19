@@ -3,6 +3,7 @@
 	- [Logging](Logging)
 	- [Configuration](Configuration)
 	- [Extending](Extending)
+	- [External Resources](External-Resources)
 
 ---
 

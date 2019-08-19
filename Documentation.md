@@ -9,3 +9,6 @@
 
 4. [Extending](Extending)  
 	Development of custom writers and policies
+	
+4. [External Resources](External-Resources)  
+	External content about and for tinylog
