@@ -1,7 +1,7 @@
 ## Third-Party Projects
 
 [tinylog2-gelf](https://github.com/chaudhryfaisal/tinylog2-gelf)  
-Writer for writing log messages to a GELF compatible server like Graylog2 or logstash
+Writer for sending log messages to a GELF compatible server like Graylog2 or logstash
 
 ## Articles and Tutorials
 
