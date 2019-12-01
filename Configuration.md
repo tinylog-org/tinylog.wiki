@@ -143,6 +143,16 @@ Example:
 locale = en_US
 ```
 
+## ProGuard
+
+tinylog can be used with ProGuard, but needs a few rules. Otherwise, dynamic loading of the logging provider, writers and policies won't work.
+
+```
+-keepnames interface org.tinylog.**
+-keepnames class * implements org.tinylog.**
+-keepclassmembers class * implements org.tinylog.** { <init>(...); }
+```
+
 ## Severity Level
 
 tinylog supports five different severity levels: trace, debug, info, warn, and error. Log entries with the severity level `trace` are the least important, and those with `error` the most important. For example, if `info` is set as severity level, only log entries with the severity level `info` and above (info, warn, and error) will be output, while all other log entries (trace and debug) will be ignored. By default, the severity level `trace` is enabled. This means that log entries with any severity level are output. The value `off` disables all kinds of logging.
