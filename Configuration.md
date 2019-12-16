@@ -163,14 +163,6 @@ Example:
 level = info # optional, default: trace
 ```
 
-If required, particular severity levels for packages or classes can be set. This overrides the default severity level.
-
-Example:
-
-```properties
-level@org.tinylog = debug
-```
-
 If multiple [writers](#writers) are used, it is possible to define particular severity levels for them. In this case, these writers will only output log entries with the defined severity level or higher.
 
 Example:
@@ -182,6 +174,14 @@ writer1.level = debug
 writer2       = file
 writer2.file  = log.txt
 writer2.level = info
+```
+
+If required, particular severity levels for packages or classes can be set to override the default severity level for them. Severity levels for packages or classes can only be defined globally, but not on a writer.
+
+Example:
+
+```properties
+level@org.tinylog = debug
 ```
 
 ## System Properties
