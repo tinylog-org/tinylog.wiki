@@ -56,6 +56,15 @@ writer      = file
 writer.file = ${HOME}/log.txt
 ```
 
+In case an environment variable is not set, it is possible since tinylog 2.1 to define a default value. The optional default value can be set after the name of the environment variable, separated by a colon.
+
+Example:
+
+```properties
+writer      = file
+writer.file = ${HOME:/tmp}/log.txt
+```
+
 ## Format Pattern
 
 A format pattern describes the format for outputting log entries. The default format pattern for the console writer and all file based writers is `{date} [{thread}] {class}.{method}()\n{level}: {message}`.
@@ -193,6 +202,15 @@ Example:
 ```properties
 writer        = console
 writer.format = #{user.name}: {message}
+```
+
+In case a system property is not set, it is possible since tinylog 2.1 to define a default value. The optional default value can be set after the name of the system property, separated by a colon.
+
+Example:
+
+```properties
+writer        = console
+writer.format = #{user.name:anonymous}: {message}
 ```
 
 ## Tags
