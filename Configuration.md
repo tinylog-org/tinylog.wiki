@@ -40,10 +40,10 @@ autoshutdown = false # optional, default: true
 
 ```java
 Runtime.getRuntime().addShutdownHook(new Thread() {
-	@Override
-	public void run() {
-		ProviderRegistry.getLoggingProvider().shutdown();
-	}
+    @Override
+    public void run() {
+        ProviderRegistry.getLoggingProvider().shutdown();
+    }
 });
 ```
 
@@ -65,6 +65,186 @@ Example:
 ```properties
 writer      = file
 writer.file = ${HOME:/tmp}/log.txt
+```
+
+## Exceptions
+
+Since tinylog 2.1, exceptions and other throwables can be filtered and transformed to get a clearer and more readable output. There are four built-in throwable filters, which should cover the most common use cases. However, it is also possible to implement a custom throwable filter.
+
+Throwable filters can either be registered globally (property `exception`) or directly on a writer (property `writer.exception`). Multiple throwable filters can be combined, separated by commas.
+
+Example configuration:
+
+```properties
+exception        = unpack, strip: jdk.internal
+
+writer           = console
+writer.exception = drop cause
+```
+
+### Strip Stack Trace Elements
+
+The strip throwable filter can remove defined stack trace elements from a throwable. It is possible to define packages and classes. Multiple definitions can be separated by a pipe `|`. Package definitions also include always all subpackages.
+
+Example configuration:
+
+```properties
+exception = strip: jdk.internal
+```
+
+Original exception:
+
+```
+java.lang.RuntimeException: java.lang.ClassNotFoundException: com.mysql.jdbc.Driver
+    at com.example.Application.query(Application.java:23)
+    at com.example.Application.foo(Application.java:16)
+    at com.example.Application.main(Application.java:9)
+Caused by: java.lang.ClassNotFoundException: com.mysql.jdbc.Driver
+    at java.base/jdk.internal.loader.BuiltinClassLoader.loadClass(BuiltinClassLoader.java:582)
+    at java.base/jdk.internal.loader.ClassLoaders$AppClassLoader.loadClass(ClassLoaders.java:185)
+    at java.base/java.lang.ClassLoader.loadClass(ClassLoader.java:496)
+    at java.base/java.lang.Class.forName0(Native Method)
+    at java.base/java.lang.Class.forName(Class.java:292)
+    at com.example.Application.connect(Application.java:28)
+    at com.example.Application.query(Application.java:21)
+    ... 2 more
+```
+
+Output:
+
+```
+java.lang.RuntimeException: java.lang.ClassNotFoundException: com.mysql.jdbc.Driver
+    at com.example.Application.query(Application.java:23)
+    at com.example.Application.foo(Application.java:16)
+    at com.example.Application.main(Application.java:9)
+Caused by: java.lang.ClassNotFoundException: com.mysql.jdbc.Driver
+    at java.base/java.lang.ClassLoader.loadClass(ClassLoader.java:496)
+    at java.base/java.lang.Class.forName0(Native Method)
+    at java.base/java.lang.Class.forName(Class.java:292)
+    at com.example.Application.connect(Application.java:28)
+    at com.example.Application.query(Application.java:21)
+    ... 2 more
+```
+
+### Keep Stack Trace Elements
+
+The keep throwable filter keeps only the defined stack trace elements from a throwable. All other stack trace elements are removed. It is possible to define packages and classes. Multiple definitions can be separated by a pipe `|`. Package definitions always include all subpackages.
+
+Example configuration:
+
+```properties
+exception = keep: com.example
+```
+
+Original exception:
+
+```
+java.lang.RuntimeException: java.lang.ClassNotFoundException: com.mysql.jdbc.Driver
+    at com.example.Application.query(Application.java:23)
+    at com.example.Application.foo(Application.java:16)
+    at com.example.Application.main(Application.java:9)
+Caused by: java.lang.ClassNotFoundException: com.mysql.jdbc.Driver
+    at java.base/jdk.internal.loader.BuiltinClassLoader.loadClass(BuiltinClassLoader.java:582)
+    at java.base/jdk.internal.loader.ClassLoaders$AppClassLoader.loadClass(ClassLoaders.java:185)
+    at java.base/java.lang.ClassLoader.loadClass(ClassLoader.java:496)
+    at java.base/java.lang.Class.forName0(Native Method)
+    at java.base/java.lang.Class.forName(Class.java:292)
+    at com.example.Application.connect(Application.java:28)
+    at com.example.Application.query(Application.java:21)
+    ... 2 more
+```
+
+Output:
+
+```
+java.lang.RuntimeException: java.lang.ClassNotFoundException: com.mysql.jdbc.Driver
+    at com.example.Application.query(Application.java:23)
+    at com.example.Application.foo(Application.java:16)
+    at com.example.Application.main(Application.java:9)
+Caused by: java.lang.ClassNotFoundException: com.mysql.jdbc.Driver
+    at com.example.Application.connect(Application.java:28)
+    at com.example.Application.query(Application.java:21)
+    ... 2 more
+```
+
+### Unpack Cause 
+
+The unpack throwable filter unpacks exceptions and outputs the cause instead of the original exception. However, if  there is no cause throwable, the original exception will be output to prevent exceptions from disappearing. By default, the filter unpacks all types of exceptions. However, it is possible to unpack only certain exceptions by defining the class names of these exceptions. Multiple class names can be separated by a pipe `|`.
+
+Example configuration:
+
+```properties
+exception = unpack: java.lang.RuntimeException
+```
+
+Original exception:
+
+```
+java.lang.RuntimeException: java.lang.ClassNotFoundException: com.mysql.jdbc.Driver
+    at com.example.Application.query(Application.java:23)
+    at com.example.Application.foo(Application.java:16)
+    at com.example.Application.main(Application.java:9)
+Caused by: java.lang.ClassNotFoundException: com.mysql.jdbc.Driver
+    at java.base/jdk.internal.loader.BuiltinClassLoader.loadClass(BuiltinClassLoader.java:582)
+    at java.base/jdk.internal.loader.ClassLoaders$AppClassLoader.loadClass(ClassLoaders.java:185)
+    at java.base/java.lang.ClassLoader.loadClass(ClassLoader.java:496)
+    at java.base/java.lang.Class.forName0(Native Method)
+    at java.base/java.lang.Class.forName(Class.java:292)
+    at com.example.Application.connect(Application.java:28)
+    at com.example.Application.query(Application.java:21)
+    ... 2 more
+```
+
+Output:
+
+```
+java.lang.ClassNotFoundException: com.mysql.jdbc.Driver
+    at java.base/jdk.internal.loader.BuiltinClassLoader.loadClass(BuiltinClassLoader.java:582)
+    at java.base/jdk.internal.loader.ClassLoaders$AppClassLoader.loadClass(ClassLoaders.java:185)
+    at java.base/java.lang.ClassLoader.loadClass(ClassLoader.java:496)
+    at java.base/java.lang.Class.forName0(Native Method)
+    at java.base/java.lang.Class.forName(Class.java:292)
+    at com.example.Application.connect(Application.java:28)
+    at com.example.Application.query(Application.java:21)
+    at com.example.Application.foo(Application.java:16)
+    at com.example.Application.main(Application.java:9)
+```
+
+### Drop Cause
+
+The drop cause throwable filter removes all cause throwables from an exception. By default, the filter removes cause throwables from all types of exceptions. However, it is possible to remove cause throwables only from certain exceptions by defining the class names of these exceptions. Multiple class names can be separated by a pipe `|`.
+
+Example configuration:
+
+```properties
+exception = drop cause: java.lang.RuntimeException
+```
+
+Original exception:
+
+```
+java.lang.RuntimeException: java.lang.ClassNotFoundException: com.mysql.jdbc.Driver
+    at com.example.Application.query(Application.java:23)
+    at com.example.Application.foo(Application.java:16)
+    at com.example.Application.main(Application.java:9)
+Caused by: java.lang.ClassNotFoundException: com.mysql.jdbc.Driver
+    at java.base/jdk.internal.loader.BuiltinClassLoader.loadClass(BuiltinClassLoader.java:582)
+    at java.base/jdk.internal.loader.ClassLoaders$AppClassLoader.loadClass(ClassLoaders.java:185)
+    at java.base/java.lang.ClassLoader.loadClass(ClassLoader.java:496)
+    at java.base/java.lang.Class.forName0(Native Method)
+    at java.base/java.lang.Class.forName(Class.java:292)
+    at com.example.Application.connect(Application.java:28)
+    at com.example.Application.query(Application.java:21)
+    ... 2 more
+```
+
+Output:
+
+```
+java.lang.RuntimeException: java.lang.ClassNotFoundException: com.mysql.jdbc.Driver
+    at com.example.Application.query(Application.java:23)
+    at com.example.Application.foo(Application.java:16)
+    at com.example.Application.main(Application.java:9)
 ```
 
 ## Format Pattern
