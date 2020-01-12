@@ -169,7 +169,7 @@ Caused by: java.lang.ClassNotFoundException: com.mysql.jdbc.Driver
 
 ### Unpack Cause 
 
-The unpack throwable filter unpacks exceptions and outputs the cause instead of the original exception. However, if  there is no cause throwable, the original exception will be output to prevent exceptions from disappearing. By default, the filter unpacks all types of exceptions. However, it is possible to unpack only certain exceptions by defining the class names of these exceptions. Multiple class names can be separated by a pipe `|`.
+The unpack throwable filter unpacks exceptions and outputs the cause instead of the original exception. However, if there is no cause throwable, the original exception will be output to prevent exceptions from disappearing. By default, the filter unpacks all types of exceptions. It is possible to unpack only certain exceptions by defining the class names of these exceptions. Multiple class names can be separated by a pipe `|`.
 
 Example configuration:
 
