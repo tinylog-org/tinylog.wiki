@@ -8,9 +8,9 @@ writer.file  = log.txt
 writer.level = info
 ```
 
-If separate logging configurations for tests and development are preferred, it is possible since tinylog 2.1 to store them in `tinylog_test.properties` and `tinylog_dev.properties` accordingly. tinylog will always prefer `tinylog_dev.properties` over `tinylog_test.properties` and `tinylog_test.properties` over `tinylog.properties`. It is best practice to put `tinylog_test.properties` in the test resource folder (usually `src/test/resources` for Maven and Gradle). The development properties file `tinylog_dev.properties` can be put in the main resource folder (usually `src/main/resources`) and excluded in the distribution artifact by any common build tool.
+If separate logging configurations for tests and development are preferred, it is possible since tinylog 2.1 to store them in `tinylog-test.properties` and `tinylog-dev.properties` accordingly. tinylog will always prefer `tinylog-dev.properties` over `tinylog-test.properties` and `tinylog-test.properties` over `tinylog.properties`. It is best practice to put `tinylog-test.properties` in the test resource folder (usually `src/test/resources` for Maven and Gradle). The development properties file `tinylog-dev.properties` can be put in the main resource folder (usually `src/main/resources`) and excluded in the distribution artifact by any common build tool.
 
-In case the properties file has a name other than `tinylog.properties`, `tinylog_test.properties`, or `tinylog_dev.properties`, or is stored somewhere else in the classpath or on the file system, the path to the file can be passed via the system property `tinylog.configuration`.
+In case the properties file has a name other than `tinylog.properties`, `tinylog-test.properties`, or `tinylog-dev.properties`, or is stored somewhere else in the classpath or on the file system, the path to the file can be passed via the system property `tinylog.configuration`.
 
 Example:
 
