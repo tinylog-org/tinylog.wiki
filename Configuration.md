@@ -69,7 +69,7 @@ writer.file = ${HOME:/tmp}/log.txt
 
 ## Exceptions
 
-Since tinylog 2.1, exceptions and other throwables can be filtered and transformed to get a clearer and more readable output. There are four built-in throwable filters, which should cover the most common use cases. However, it is also possible to implement a custom throwable filter.
+Since tinylog 2.1, exceptions and other throwables can be filtered and transformed to get a clearer and more readable output. There are four built-in throwable filters, which should cover the most common use cases. However, it is also possible to implement a [custom throwable filter](Extending#custom-throwable-filter).
 
 Throwable filters can either be registered globally (property `exception`) or directly on a writer (property `writer.exception`). Multiple throwable filters can be combined, separated by commas.
 

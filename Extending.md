@@ -1,4 +1,4 @@
-tinylog is extendable. It is possible to develop custom logging providers, writers, and policies. How this works, what has to be considered, and what are the possibilities, are explained by means of examples.
+tinylog is extendable. It is possible to develop custom logging providers, throwable filters, writers, and policies. How this works, what has to be considered, and what are the possibilities, are explained by means of examples.
 
 ## Custom Logging Provider
 
@@ -75,7 +75,7 @@ The method `getMinimumLevel()` returns the lowest supported severity level (rega
 
 Almost all logging APIs have getters to check whether a defined severity level is currently enabled or disabled. These checks are routed to the `isEnabled()` method. Unlike the two `getMinimumLevel()` methods, return values are not cached.
 
-There are two different `log()` methods. The only difference is that the first one accepts the depth of the caller in the stack trace (e.g. '1' if there is only one method between caller and this method in the stack trace), and the second method accepts the fully-qualified class name of the logger class instead. Which of the two method is called depends on the logging API. Therefor, both `log()` method must be supported.
+There are two different `log()` methods. The only difference is that the first one accepts the depth of the caller in the stack trace (e.g. "1" if there is only one method between caller and this method in the stack trace), and the second method accepts the fully-qualified class name of the logger class instead. Which of the two method is called depends on the logging API. Therefor, both `log()` method must be supported.
 
 Finally, there is a `shutdown()` method, which is called when the logging framework is shtut down, as the method name suggests.
 
@@ -94,6 +94,10 @@ provider = system out
 ```
 
 If no logging provider is configured, tinylog will forward log entries to all available logging providers.
+
+## Custom Throwable Filter
+
+In Progess
 
 ## Custom Writer
 
