@@ -1,4 +1,99 @@
-tinylog is extendable, and it is possible to develop custom writers as well as custom policies. How this works, what has to be considered, and what are the possibilities, are explained by means of examples.
+tinylog is extendable. It is possible to develop custom logging providers, writers, and policies. How this works, what has to be considered, and what are the possibilities, are explained by means of examples.
+
+## Custom Logging Provider
+
+All log entries, issued by any logging API of tinylog, are processed by a logging provider. Logging provider implementations can be, for example, a logging framework back-end or an adapter. A custom logging provider only needs to implement the interface [LoggingProvider](https://github.com/pmwmedia/tinylog/blob/v2.1/tinylog-api/src/main/java/org/tinylog/provider/LoggingProvider.java) with its seven methods and provide a public default constructor without any arguments.
+
+The below example implementation will output all log entries with severity level info and higher to `System.out`.
+
+```java
+package org.tinylog.example;
+
+import java.util.Locale;
+
+import org.tinylog.Level;
+import org.tinylog.provider.ContextProvider;
+import org.tinylog.provider.LoggingProvider;
+import org.tinylog.provider.MessageFormatter;
+import org.tinylog.provider.NopContextProvider;
+
+public class SystemOutLoggingProvider implements LoggingProvider {
+
+    @Override
+    public ContextProvider getContextProvider() {
+        return new NopContextProvider();
+    }
+
+    @Override
+    public Level getMinimumLevel() {
+        return Level.INFO;
+    }
+
+    @Override
+    public Level getMinimumLevel(String tag) {
+        return Level.INFO;
+    }
+
+    @Override
+    public boolean isEnabled(int depth, String tag, Level level) {
+        return level.ordinal() >= Level.INFO.ordinal();
+    }
+
+    @Override
+    public void log(int depth, String tag, Level level, Throwable exception, Object obj, Object... arguments) {
+        log(exception, obj == null ? null : obj.toString(), arguments);
+    }
+
+    @Override
+    public void log(String loggerClassName, String tag, Level level, Throwable exception, Object obj, Object... arguments) {
+        log(exception, obj == null ? null : obj.toString(), arguments);
+    }
+
+    @Override
+    public void shutdown() {
+        // Nothing to do
+    }
+
+    private void log(Throwable exception, String message, Object[] arguments) {
+        StringBuilder builder = new StringBuilder();
+        if (message != null) {
+            builder.append(new MessageFormatter(Locale.ENGLISH).format(message, arguments));
+        }
+        if (exception != null) {
+            if (builder.length() > 0) builder.append(": ");
+            builder.append(exception);
+        }
+        System.out.println(builder);
+    }
+
+}
+```
+
+The first method `getContextProvider()` returns a provider for the thread-based [mapped diagnostic context values](Logging#context-values). In the above example, a `NopContextProvider` is registered, which is part of tinylog's API artifact and simply ignores all registered context values.
+
+The method `getMinimumLevel()` returns the lowest supported severity level (regardless if tagged or not) and `getMinimumLevel(String tag)` returns the lowest supported severity level for each tag. Both methods are called only once. The returned values are cached and used for internal optimization. If a logging provider cannot guarantee a defined minimum lifetime severity level, `Level.TRACE` can be returned instead.
+
+Almost all logging APIs have getters to check whether a defined severity level is currently enabled or disabled. These checks are routed to the `isEnabled()` method. Unlike the two `getMinimumLevel()` methods, return values are not cached.
+
+There are two different `log()` methods. The only difference is that the first one accepts the depth of the caller in the stack trace (e.g. '1' if there is only one method between caller and this method in the stack trace), and the second method accepts the fully-qualified class name of the logger class instead. Which of the two method is called depends on the logging API. Therefor, both `log()` method must be supported.
+
+Finally, there is a `shutdown()` method, which is called when the logging framework is shtut down, as the method name suggests.
+
+Logging Providers have to be registered as a service so that tinylog can find them at runtime. If it does not yet exist, create the directory `META-INF/services` and insert a text file with the name `org.tinylog.provider.LoggingProvider`. In this text file, all custom logging providers can be input line by line with their fully-qualified class names.
+
+```
+org.tinylog.example.SystemOutLoggingProvider
+```
+
+Now the logging provider is ready to be used. To use it in a configuration, the name of the logging provider is derived from the class name. Spaces are inserted between the words, and "Logging Provider" disappears at the end. Hence, `SystemOutLoggingProvider` becomes `system out`.
+
+Configuration for activating the new custom logging provider in `tinylog.properties`:
+
+```properties
+provider = system out
+```
+
+If no logging provider is configured, tinylog will forward log entries to all available logging providers.
 
 ## Custom Writer
 
