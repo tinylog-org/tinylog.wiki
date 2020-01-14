@@ -5,12 +5,6 @@ Writer for sending log messages to a GELF compatible server like Graylog2 or log
 
 ## Articles and Tutorials
 
-[Introduction to tinylog (Video)](https://youtu.be/tx3K7gPinKE)  
-English YouTube video about tinylog 2 by Siva Reddy
-
-[tinylog implementation for Maven project (Video)](https://youtu.be/tx3K7gPinKE)  
-English YouTube video that shows step by step how to use tinylog in a Maven project by Siva Reddy
-
 [Java-Logging-Framework tinylog in Version 2.0 erschienen](https://www.heise.de/developer/meldung/Java-Logging-Framework-tinylog-in-Version-2-0-erschienen-4501478.html)  
 German news article about the release of tinylog 2.0 by Alexander Neumann
 
@@ -19,3 +13,11 @@ English tutorial for tinylog 2 by Pankaj
 
 [Better logging with TinyLog 2](https://www.jworks.io/java-logging-tinylog/)  
 English article about tinylog 2 by Erik Pragt
+
+## Videos
+
+[Introduction to tinylog (Video)](https://youtu.be/tx3K7gPinKE)  
+English YouTube video about tinylog 2 by Siva Reddy
+
+[tinylog implementation for Maven project (Video)](https://youtu.be/tx3K7gPinKE)  
+English YouTube video that shows step by step how to use tinylog in a Maven project by Siva Reddy
