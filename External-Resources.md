@@ -14,6 +14,9 @@ English tutorial for tinylog 2 by Pankaj
 [Better logging with TinyLog 2](https://www.jworks.io/java-logging-tinylog/)  
 English article about tinylog 2 by Erik Pragt
 
+[Welches Logging-Framework für Java nutzen?](https://blog.doubleslash.de/welches-logging-framework-fuer-java-nutzen/)  
+German comparison of multiple logging frameworks including tinylog 2
+
 ## Videos
 
 [Introduction to tinylog (Video)](https://youtu.be/tx3K7gPinKE)  
