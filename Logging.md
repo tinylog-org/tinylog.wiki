@@ -1,6 +1,6 @@
 Unlike other logging frameworks, tinylog has a static logger. Thus, the logger class can be used directly without creating an instance of the logger. tinylog supports five different severity levels: trace, debug, info, warn, and error. The logging methods are named according to the severity levels (for example, `Logger.trace()` for trace). Which severity levels should be output is [configurable](Configuration#severity-level).
 
-The class name of tinylog's static logger is `org.tinylog.Logger`. Addionally, there are `org.tinylog.kotlin.Logger` for Kotlin and `org.tinylog.scala.Logger` for Scala respectively. Both loggers are reimplentations of `org.tinylog.Logger` for supporting enhanced features of both languages.
+The class name of tinylog's static logger is `org.tinylog.Logger`. Additionally, there are `org.tinylog.kotlin.Logger` for Kotlin and `org.tinylog.scala.Logger` for Scala respectively. Both loggers are reimplementations of `org.tinylog.Logger` for supporting enhanced features of both languages.
 
 ## Plain Text
 
@@ -36,7 +36,7 @@ Logger.warn { "Divide $a by $b" }
 Logger.error { "Divide $a by $b" }
 ```
 
-In Scala, tinylog uses macros to ensure lazy string interpolation. Thus, strings with embedded variables can passed like static strings.
+In Scala, tinylog uses macros to ensure lazy string interpolation. Thus, strings with embedded variables can be passed like static strings.
 
 ```scala
 Logger.trace(s"Divide $a by $b")
@@ -90,7 +90,7 @@ Logger.warn(ex);
 Logger.error(ex);
 ```
 
-In tinylog, exceptions are always the first argument and passed before a message or other arguments.
+In tinylog, exceptions are always the first argument and are passed before a message or other arguments.
 
 ```java
 Logger.trace(ex, "Cannot divide {} by {}", a, b);
