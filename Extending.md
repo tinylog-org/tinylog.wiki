@@ -99,7 +99,65 @@ If no logging provider is configured, tinylog will forward log entries to all av
 
 ## Custom Throwable Filter
 
-In Progess
+
+A custom throwable filter, for transforming exceptions and stack traces, simply has to implement the interface [ThrowableFilter](https://github.com/pmwmedia/tinylog/blob/v2.1/tinylog-impl/src/main/java/org/tinylog/throwable/ThrowableFilter.java) with its single method. A potential argument from the configuration is passed as a string. Therefore, every throwable filter has to provide a public constructor that accepts a string, even if it is not configurable. The example below shows a simple non-configurable throwable filter that strips the package part from the exception class name and all class names in the stack trace.
+
+```java
+package com.example;
+
+import java.util.stream.Collectors;
+
+import org.tinylog.throwable.ThrowableData;
+import org.tinylog.throwable.ThrowableFilter;
+import org.tinylog.throwable.ThrowableStore;
+
+public class PackageStripThrowableFilter implements ThrowableFilter {
+
+    public PackageStripThrowableFilter(String argument) {
+    }
+
+    @Override
+    public ThrowableData filter(ThrowableData origin) {
+        return new ThrowableStore(
+                strip(origin.getClassName()),
+                origin.getMessage(),
+                origin.getStackTrace().stream().map(this::strip).collect(Collectors.toList()),
+                origin.getCause() == null ? null : filter(origin.getCause())
+        );
+    }
+
+    private StackTraceElement strip(StackTraceElement element) {
+        return new StackTraceElement(
+                strip(element.getClassName()),
+                element.getMethodName(),
+                element.getFileName(),
+                element.getLineNumber()
+        );
+    }
+
+    private String strip(String className) {
+        int index = className.lastIndexOf('.');
+        return index < className.length() - 1 && index >= 0 ? className.substring(index + 1) : className;
+    }
+
+}
+```
+
+Throwable filters have to be registered as a service so that tinylog can find them at runtime. If it does not yet exist, create the directory `META-INF/services` and insert a text file with the name `org.tinylog.throwable.ThrowableFilter`. In this text file, all custom throwable filters can be input line by line with their fully-qualified class names.
+
+For the new custom throwable filter, `META-INF/services/org.tinylog.throwable.ThrowableFilter` would look like this:
+
+```
+com.example.PackageStripThrowableFilter
+```
+
+Now the throwable filter is ready to be used. To use it in a configuration, the name of the throwable filter is derived from the class name. Spaces are inserted between the words and "Throwable Filter" disappears at the end. Hence, `PackageStripThrowableFilter` becomes just `package strip`.
+
+Configuration of the new custom throwable filter in `tinylog.properties`:
+
+```properties
+exception = package strip
+```
 
 ## Custom Writer
 
