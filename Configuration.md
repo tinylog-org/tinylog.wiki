@@ -427,7 +427,7 @@ Logger.info("Hello World!");               // Output
 
 ## Writers
 
-A writer outputs issued log entries (for example to a log file or to the console). By default, all log entries will be written to the console if no other writer is configured. Out of the box, tinylog contains six different writers.
+A writer outputs issued log entries (for example to a log file or to the console). By default, all log entries will be written to the console if no other writer is configured. Out of the box, tinylog contains six different writers. However, it is also possible to implement a [custom writer](Extending#custom-writer).
 
 Writer                                      | Property Value | Description
 :------------------------------------------ |:-------------- |:------------
@@ -560,7 +560,7 @@ Placeholder  | Description
 
 Multiple placeholders can be combined in a file pattern, for example in `writer.file = /{date:yyyy}/{date:MM}/log-{pid}.{count}`. Here, the log files are created in a directory with the current year in a subdirectory with the current month. The log file name contains the process ID of the application. Log files with the same process ID are numbered consecutively for each process ID, starting with "0".
 
-When a new log file has to be started, it can be defined via policies. This can happen daily, after a specified file size and/or at startup. Multiple policies can be combined comma-separated with each other. The default is at startup.
+When a new log file has to be started, it can be defined via policies. This can happen daily, after a specified file size and/or at startup. Multiple policies can be combined comma-separated with each other. The default is at startup. Out of the box, tinylog contains three different policies. However, it is also possible to implement a [custom policy](Extending#custom-policy).
 
 Policies       | Property Value | Description
 :--------------|:-------------- |:------------
