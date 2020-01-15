@@ -4,7 +4,7 @@ tinylog is extendable. It is possible to develop custom logging providers, throw
 
 All log entries, issued by any logging API of tinylog, are processed by a logging provider. Logging provider implementations can be, for example, a logging framework back-end or an adapter. A custom logging provider only needs to implement the interface [LoggingProvider](https://github.com/pmwmedia/tinylog/blob/v2.1/tinylog-api/src/main/java/org/tinylog/provider/LoggingProvider.java) with its seven methods and provide a public default constructor without any arguments.
 
-The below example implementation will output all log entries with severity level info and higher to `System.out`.
+The example implementation below will output all log entries with severity level info and higher to `System.out`.
 
 ```java
 package org.tinylog.example;
@@ -100,7 +100,9 @@ If no logging provider is configured, tinylog will forward log entries to all av
 ## Custom Throwable Filter
 
 
-A custom throwable filter, for transforming exceptions and stack traces, simply has to implement the interface [ThrowableFilter](https://github.com/pmwmedia/tinylog/blob/v2.1/tinylog-impl/src/main/java/org/tinylog/throwable/ThrowableFilter.java) with its single method. A potential argument from the configuration is passed as a string. Therefore, every throwable filter has to provide a public constructor that accepts a string, even if it is not configurable. The example below shows a simple non-configurable throwable filter that strips the package part from the exception class name and all class names in the stack trace.
+A custom throwable filter, for transforming exceptions and stack traces, simply has to implement the interface [ThrowableFilter](https://github.com/pmwmedia/tinylog/blob/v2.1/tinylog-impl/src/main/java/org/tinylog/throwable/ThrowableFilter.java) with its single method. A potential argument from the configuration is passed as a string. Therefore, every throwable filter has to provide a public constructor that accepts a string, even if it is not configurable.
+
+The example below shows a simple non-configurable throwable filter that strips the package part from the exception class name and all class names in the stack trace.
 
 ```java
 package com.example;
@@ -161,7 +163,9 @@ exception = package strip
 
 ## Custom Writer
 
-A custom writer simply has to implement the interface [Writer](https://github.com/pmwmedia/tinylog/blob/v2.0/tinylog-impl/src/main/java/org/tinylog/writers/Writer.java) with its four methods. Potential properties from the configuration are passed as `Map<String, String>`. Therefore, every writer has to provide a public constructor that accepts a string map. The example below shows a simple writer that just outputs all log entries via `System.out`.
+A custom writer simply has to implement the interface [Writer](https://github.com/pmwmedia/tinylog/blob/v2.0/tinylog-impl/src/main/java/org/tinylog/writers/Writer.java) with its four methods. Potential properties from the configuration are passed as `Map<String, String>`. Therefore, every writer has to provide a public constructor that accepts a string map. Kotlin developers must be careful to use `java.util.Map` and not `kotlin.collections.Map` by accident. Otherwise, tinylog cannot find the writer at runtime.
+
+The example below shows a simple writer that just outputs all log entries via `System.out`.
 
 ```java
 package org.tinylog.example;
@@ -265,7 +269,9 @@ The class [AbstractFormatPatternWriter](https://github.com/pmwmedia/tinylog/blob
 
 ## Custom Policy
 
-A custom policy for the rolling file writer simply has to implement the interface [Policy](https://github.com/pmwmedia/tinylog/blob/v2.0/tinylog-impl/src/main/java/org/tinylog/policies/Policy.java) with its three methods. A potential argument from the configuration is passed as a string. Therefore, every policy has to provide a public constructor that accepts a string. The example below illustrates a simple policy that randomly decides whether the current log file should be continued, or a new one started. The method `continueExistingFile()` is called to determine whether an already existing log file should be continued, and `continueCurrentFile()` to determine whether a new log entry can be still written to the current log file. After starting a new log file by any policy, the third method `reset()` is called.
+A custom policy for the rolling file writer simply has to implement the interface [Policy](https://github.com/pmwmedia/tinylog/blob/v2.0/tinylog-impl/src/main/java/org/tinylog/policies/Policy.java) with its three methods. A potential argument from the configuration is passed as a string. Therefore, every policy has to provide a public constructor that accepts a string.
+
+The example below illustrates a simple policy that randomly decides whether the current log file should be continued, or a new one started. The method `continueExistingFile()` is called to determine whether an already existing log file should be continued, and `continueCurrentFile()` to determine whether a new log entry can be still written to the current log file. After starting a new log file by any policy, the third method `reset()` is called.
 
 ```java
 package org.tinylog.example;
