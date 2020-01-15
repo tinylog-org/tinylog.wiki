@@ -81,6 +81,8 @@ Finally, there is a `shutdown()` method, which is called when the logging framew
 
 Logging Providers have to be registered as a service so that tinylog can find them at runtime. If it does not yet exist, create the directory `META-INF/services` and insert a text file with the name `org.tinylog.provider.LoggingProvider`. In this text file, all custom logging providers can be input line by line with their fully-qualified class names.
 
+For the new custom logging provider, `META-INF/services/org.tinylog.provider.LoggingProvider` would look like this:
+
 ```
 org.tinylog.example.SystemOutLoggingProvider
 ```
@@ -147,7 +149,7 @@ public class SystemOutWriter implements Writer {
 
 Writers have to be registered as a service so that tinylog can find them at runtime. If it does not yet exist, create the directory `META-INF/services` and insert a text file with the name `org.tinylog.writers.Writer`. In this text file, all custom writers can be input line by line with their fully-qualified class names.
 
-For the writer, `META-INF/services/org.tinylog.writers.Writer` would look like this:
+For the new custom writer, `META-INF/services/org.tinylog.writers.Writer` would look like this:
 
 ```
 org.tinylog.example.SystemOutWriter
@@ -246,7 +248,7 @@ public class RandomPolicy implements Policy {
 
 Just like writers, policies have to be registered as a service so that tinylog can find them at runtime. If it does not yet exist, create the directory `META-INF/services` and insert a text file with the name `org.tinylog.policies.Policy`. In this text file, all custom policies can be input line by line with their fully-qualified class names.
 
-For the policy, `META-INF/services/org.tinylog.policies.Policy` would look like this:
+For the new custom policy, `META-INF/services/org.tinylog.policies.Policy` would look like this:
 
 ```
 org.tinylog.example.RandomPolicy
