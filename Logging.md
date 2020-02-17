@@ -66,6 +66,17 @@ Logger.warn("There {0#are no files|1#is one file|1<are {} files}", count);
 Logger.error("There {0#are no files|1#is one file|1<are {} files}", count);
 ```
 
+Since tinylog 2.1, it is possible to escape curly brackets or entire phrases by using single quotes. However, escaping has to be [enabled explicitly](Configuration#escaping) in the configuration file for compatible reasons. Escaping in tinylog works exactly as for [MessageFormat](https://docs.oracle.com/javase/10/docs/api/java/text/MessageFormat.html) and doubled single quotes will be output as one single quote.
+
+
+```java
+Logger.trace("Curly brackets as placeholder {} or escaped '{}'", value);
+Logger.debug("Curly brackets as placeholder {} or escaped '{}'", value);
+Logger.info("Curly brackets as placeholder {} or escaped '{}'", value);
+Logger.warn("Curly brackets as placeholder {} or escaped '{}'", value);
+Logger.error("Curly brackets as placeholder {} or escaped '{}'", value);
+```
+
 ## Objects
 
 For performance reasons, objects should never be logged by calling the `toString()` method directly. tinylog has its own method for logging objects, which only calls the `toString()` method if a log entry is actually output.

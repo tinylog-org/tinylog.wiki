@@ -67,6 +67,14 @@ writer      = file
 writer.file = ${HOME:/tmp}/log.txt
 ```
 
+## Escaping
+
+Since tinylog 2.1, it is possible to enable [escaping of curly brackets or entire phrases by single quotes](Logging#text-with-arguments). For compatible reasons, this feature has to be enabled explicitly:
+
+```properties
+escaping.enabled = true # default: false
+```
+
 ## Exceptions
 
 Since tinylog 2.1, exceptions and other throwables can be filtered and transformed to get a clearer and more readable output. There are four built-in throwable filters, which should cover the most common use cases. However, it is also possible to implement a [custom throwable filter](Extending#custom-throwable-filter).
