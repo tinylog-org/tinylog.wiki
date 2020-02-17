@@ -66,7 +66,7 @@ Logger.warn("There {0#are no files|1#is one file|1<are {} files}", count);
 Logger.error("There {0#are no files|1#is one file|1<are {} files}", count);
 ```
 
-Since tinylog 2.1, it is possible to escape curly brackets or entire phrases by using single quotes. However, escaping has to be [enabled explicitly](Configuration#escaping) in the configuration file for compatible reasons. Escaping in tinylog works exactly as for [MessageFormat](https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/text/MessageFormat.html) and doubled single quotes will be output as one single quote.
+Since tinylog 2.1, it is possible to escape curly brackets or entire phrases by using single quotes. However, this feature has to be [explicitly enabled](Configuration#escaping) in the configuration file for compatibility reasons. Escaping in tinylog works exactly as for [MessageFormat](https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/text/MessageFormat.html) and doubled single quotes will be output as one single quote.
 
 
 ```java

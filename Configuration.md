@@ -69,7 +69,7 @@ writer.file = ${HOME:/tmp}/log.txt
 
 ## Escaping
 
-Since tinylog 2.1, it is possible to enable [escaping of curly brackets or entire phrases by single quotes](Logging#text-with-arguments). For compatible reasons, this feature has to be enabled explicitly:
+Since tinylog 2.1, it is possible to enable [escaping of curly brackets or entire phrases by single quotes](Logging#text-with-arguments). For compatibility reasons, this feature has to be enabled explicitly:
 
 ```properties
 escaping.enabled = true # default: false
