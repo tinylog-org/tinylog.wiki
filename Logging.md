@@ -46,7 +46,7 @@ Logger.warn(s"Divide $a by $b")
 Logger.error(s"Divide $a by $b")
 ```
 
-Numbers can be formatted by using a [DecimalFormat-compatible pattern](https://docs.oracle.com/javase/10/docs/api/java/text/DecimalFormat.html) within the curly brackets of a placeholder.
+Numbers can be formatted by using a [DecimalFormat-compatible pattern](https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/text/DecimalFormat.html) within the curly brackets of a placeholder.
 
 ```java
 Logger.trace("Income: {0.00} EUR", amount);
@@ -56,7 +56,7 @@ Logger.warn("Income: {0.00} EUR", amount);
 Logger.error("Income: {0.00} EUR", amount);
 ```
 
-Conditional formatting of numbers is possible by using a [ChoiceFormat-compatible pattern](https://docs.oracle.com/javase/10/docs/api/java/text/ChoiceFormat.html) within the curly brackets of a placeholder.
+Conditional formatting of numbers is possible by using a [ChoiceFormat-compatible pattern](https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/text/ChoiceFormat.html) within the curly brackets of a placeholder.
 
 ```java
 Logger.trace("There {0#are no files|1#is one file|1<are {} files}", count);
@@ -66,7 +66,7 @@ Logger.warn("There {0#are no files|1#is one file|1<are {} files}", count);
 Logger.error("There {0#are no files|1#is one file|1<are {} files}", count);
 ```
 
-Since tinylog 2.1, it is possible to escape curly brackets or entire phrases by using single quotes. However, escaping has to be [enabled explicitly](Configuration#escaping) in the configuration file for compatible reasons. Escaping in tinylog works exactly as for [MessageFormat](https://docs.oracle.com/javase/10/docs/api/java/text/MessageFormat.html) and doubled single quotes will be output as one single quote.
+Since tinylog 2.1, it is possible to escape curly brackets or entire phrases by using single quotes. However, escaping has to be [enabled explicitly](Configuration#escaping) in the configuration file for compatible reasons. Escaping in tinylog works exactly as for [MessageFormat](https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/text/MessageFormat.html) and doubled single quotes will be output as one single quote.
 
 
 ```java
