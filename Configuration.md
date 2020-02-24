@@ -92,7 +92,7 @@ writer.exception = drop cause
 
 ### Strip Stack Trace Elements
 
-The strip throwable filter can remove defined stack trace elements from a throwable. It is possible to define packages and classes. Multiple definitions can be separated by a pipe `\|`. Package definitions also include always all subpackages.
+The strip throwable filter can remove defined stack trace elements from a throwable. It is possible to define packages and classes. Multiple definitions can be separated by a pipe `|`. Package definitions also include always all subpackages.
 
 Example configuration:
 
