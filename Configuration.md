@@ -276,7 +276,7 @@ Placeholder             | Description
 {opening-curly-bracket} | Opening curly bracket: "}"
 {package}               | Package in which the log entry was issued
 {pid}                   | Process ID of the application
-{pipe}                  | Pipe / vertical bar: "|"
+{pipe}                  | Pipe / vertical bar: "\|"
 {tag}                   | [Tag](Logging#tags) of log entry. By default, nothing will be output for untagged log entries. However, a default text can be output if explicitly configured, as in {tag: none} for example.
 {thread}                | Name of the thread in which the log entry was issued
 {thread-id}             | ID of the thread in which the log entry was issued
