@@ -1,5 +1,8 @@
 ## Third-Party Projects
 
+[tinylog2-humio](https://github.com/chaudhryfaisal/tinylog2-humio)  
+Writer for sending log messages to HUMIO using the Ingest API
+
 [tinylog2-gelf](https://github.com/chaudhryfaisal/tinylog2-gelf)  
 Writer for sending log messages to a GELF compatible server like Graylog2 or logstash
 
