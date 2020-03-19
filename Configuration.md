@@ -261,7 +261,7 @@ A format pattern describes the format for outputting log entries. The default fo
 
 Placeholder             | Description
 :---------------------- |:------------
-{closing-curly-bracket} | Closing curly bracket: "{"
+{closing-curly-bracket} | Closing curly bracket: "}"
 {class}                 | Fully-qualified name of the class in which the log entry was issued
 {class-name}            | Name of the class (without package) in which the log entry was issued
 {context: key}          | Value from [thread-based context](Logging#context-values) ("key" should be replaced by a real key)
@@ -273,7 +273,7 @@ Placeholder             | Description
 {message}               | Logged message including exception and stack trace if present
 {message-only}          | Only logged message without exception and stack trace
 {method}                | Name of the method in which the log entry was issued
-{opening-curly-bracket} | Opening curly bracket: "}"
+{opening-curly-bracket} | Opening curly bracket: "{"
 {package}               | Package in which the log entry was issued
 {pid}                   | Process ID of the application
 {pipe}                  | Pipe / vertical bar: "\|"
