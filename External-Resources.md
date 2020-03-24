@@ -6,6 +6,23 @@ Writer for sending log messages to HUMIO using the Ingest API
 [tinylog2-gelf](https://github.com/chaudhryfaisal/tinylog2-gelf)  
 Writer for sending log messages to a GELF compatible server like Graylog2 or logstash
 
+## Example Projects
+
+[tinylog-android-example](https://github.com/pmwmedia/tinylog-android-example)  
+Example Android app for demonstrating logging with tinylog
+
+[tinylog-graal-example](https://github.com/pmwmedia/tinylog-graal-example)  
+Example with tinylog for creating a native image with GraalVM
+
+[tinylog-java-ee-example](https://github.com/pmwmedia/tinylog-java-ee-example)  
+Example Java EE application for logging with tinylog
+
+[tinylog-spring-boot-example](https://github.com/pmwmedia/tinylog-spring-boot-example)  
+Example Spring Boot application for logging with tinylog
+
+[tinylog-typesafe-config-example](https://github.com/pmwmedia/tinylog-typesafe-config-example)  
+Example application for configuring tinylog via Typesafe's Config
+
 ## Articles and Tutorials
 
 [tinylog 2.1: Java-Logging-Framework bringt übersichtlichere Exceptions](https://jaxenter.de/tools/tinylog-2-1-java-logging-framework-exceptions-92758)  
