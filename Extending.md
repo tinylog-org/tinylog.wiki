@@ -77,7 +77,7 @@ Almost all logging APIs have getters to check whether a defined severity level i
 
 There are two different `log()` methods. The only difference is that the first one accepts the depth of the caller in the stack trace (e.g. "1" if there is only one method between caller and this method in the stack trace), and the second method accepts the fully-qualified class name of the logger class instead. Which of the two method is called depends on the logging API. Therefor, both `log()` method must be supported.
 
-Finally, there is a `shutdown()` method, which is called when the logging framework is shtut down, as the method name suggests.
+Finally, there is a `shutdown()` method, which is called when the logging framework is shut down, as the method name suggests.
 
 Logging Providers have to be registered as a service so that tinylog can find them at runtime. If it does not yet exist, create the directory `META-INF/services` and insert a text file with the name `org.tinylog.provider.LoggingProvider`. In this text file, all custom logging providers can be input line by line with their fully-qualified class names.
 
