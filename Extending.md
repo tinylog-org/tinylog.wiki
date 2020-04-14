@@ -1,4 +1,100 @@
-tinylog is extendable. It is possible to develop custom logging providers, throwable filters, writers, and policies. How this works, what has to be considered, and what are the possibilities, are explained by means of examples.
+tinylog is extendable. It is possible to develop custom logging APIs, logging providers, throwable filters, writers, and policies. How this works, what has to be considered, and what are the possibilities, are explained by means of examples.
+
+## Custom Logging API
+
+Log entries can be provided by any logging API to tinylog's logging back-end. There are already multiple [third-party logging APIs](https://tinylog.org/v2/download/#third-party-logging-api) for tinylog, and a good and easy real world example of a custom logging API is [jcl-tinylog](https://github.com/pmwmedia/tinylog/tree/v2.2/jcl-tinylog/src/main) in tinylog's GitHub repository.
+
+A custom logger can pass log entries to tinylog's logging back-end via [LoggingProvider.log()](https://tinylog.org/v2/javadoc/org/tinylog/provider/LoggingProvider.html#log-int-java.lang.String-org.tinylog.Level-java.lang.Throwable-org.tinylog.format.MessageFormatter-java.lang.Object-java.lang.Object...-). The `log()` method accepts the following parameters:
+
+1. **Depth of caller:** If you call `LoggingProvider.log()` directly from your custom logger, this is `2`. For each additional method between caller and logging provider in the stack trace, you have to add +1. By knowing the exact depth of the caller in the stack trace, tinylog can extract the location information directly. This is one reason why tinylog is [much faster](https://tinylog.org/v2/benchmark/#writing) than other logging frameworks. If you don't know the depth of the caller, you can also pass the fully-qualified logger class name instead of the depth.
+
+2. **Tag:** Log entries can optionally be tagged with a string.
+
+3. **Severity level**: This can be any [supported severity level](https://tinylog.org/v2/javadoc/org/tinylog/Level.html).
+
+4. **Exception:** This can be `null`, an exception, or any other kind of throwable.
+
+5. **Message Formatter**: Message formatters are used to format messages with arguments. If there are no arguments, no message formatter is required and `null` can be passed. The most common message formatters are [AdvancedMessageFormatter](https://tinylog.org/v2/javadoc/org/tinylog/format/AdvancedMessageFormatter.html) and [PrintfStyleFormatter](https://tinylog.org/v2/javadoc/org/tinylog/format/PrintfStyleFormatter.html).
+
+6. **Message**: This can be a string or any other object with a meaningful `toString()` method. The message can be `null`, if an exception or another kind of throwable is passed as the fourth argument. If there is a message formatter and arguments, the message may contain placeholders.
+
+7. **Arguments**: Arguments are optional and require both a message formatter and a message with placeholders.
+
+Example custom logger:
+
+```java
+package org.tinylog.example;
+
+import org.tinylog.Level;
+import org.tinylog.format.PrintfStyleFormatter;
+import org.tinylog.provider.LoggingProvider;
+import org.tinylog.provider.ProviderRegistry;
+
+import java.util.Locale;
+
+public class MyLogger {
+
+    private static final LoggingProvider provider = ProviderRegistry.getLoggingProvider();
+
+    // Example: MyLogger.info("Hello World!")
+    public static void info(String message) {
+        provider.log(
+            2,          // depth in stack trace
+            null,       // optional tag
+            Level.INFO, // severity level
+            null,       // exception or any other kind of throwable
+            null,       // message formatter for arguments
+            message     // message to log
+        );
+    }
+
+    // Example: MyLogger.printf("Hello %s!", "World")
+    public static void printf(String message, Object... arguments) {
+        PrintfStyleFormatter formatter = new PrintfStyleFormatter(Locale.ENGLISH);
+        provider.log(2, null, Level.INFO, null, formatter, message, arguments);
+    }
+
+    // Example: MyLogger.error(ex)
+    public static void error(Throwable exception) {
+        provider.log(2, null, Level.ERROR, exception, null, null);
+    }
+
+}
+```
+
+It is recommended to store the status of enabled severity levels as final booleans and test them before passing any log entries. This allows the JVM to easily identify which logging methods will never output anything at runtime and remove the calls. For this reason, the [performance](https://tinylog.org/v2/benchmark/#discarding) of tinylog 2 for disabled severity levels is identical to an invocation of an empty method that does nothing.
+
+Example:
+
+```java
+package org.tinylog.example;
+
+import org.tinylog.Level;
+import org.tinylog.provider.LoggingProvider;
+import org.tinylog.provider.ProviderRegistry;
+
+public class MyLogger {
+
+    private static final LoggingProvider provider = ProviderRegistry.getLoggingProvider();
+
+    private static final int minimumLevel = provider.getMinimumLevel(null).ordinal();
+    private static final boolean infoEnabled = minimumLevel <= Level.INFO.ordinal();
+    private static final boolean errorEnabled = minimumLevel <= Level.ERROR.ordinal();
+
+    public static void info(String message) {
+        if (infoEnabled) {
+            provider.log(2, null, Level.INFO, null, null, message);
+        }
+    }
+
+    public static void error(Throwable exception) {
+        if (errorEnabled) {
+            provider.log(2, null, Level.ERROR, exception, null, null);
+        }
+    }
+
+}
+```
 
 ## Custom Logging Provider
 
