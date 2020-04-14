@@ -26,7 +26,7 @@ Example of overriding the severity level:
 java -jar -Dtinylog.writer.level=debug application.jar
 ```
 
-tinylog can also be configured programmatically by using the class `Configuration`. Individual properties can be set or overridden via `Configuration.set(String key, String value)`. A complete configuration can also be passed as a map via `Configuration.replace(Map<String, String> configuration)`. All properties that have already been set are overwritten. The configuration of tinylog is immutable, and as soon as the first log entry is issued, further configuration changes will be ignored. Unlike system properties, `Configuration` does expect all propreties without a "tinylog." prefix (same as in `tinylog.properties`).
+tinylog can also be configured programmatically by using the class `Configuration`. Individual properties can be set or overridden via `Configuration.set(String key, String value)`. A complete configuration can also be passed as a map via `Configuration.replace(Map<String, String> configuration)`. All properties that have already been set are overwritten. The configuration of tinylog is immutable, and as soon as the first log entry is issued, further configuration changes will be ignored. Unlike system properties, `Configuration` does expect all properties without a "tinylog." prefix (same as in `tinylog.properties`).
 
 ## Automatic Shutdown
 
@@ -92,7 +92,7 @@ writer.exception = drop cause
 
 ### Strip Stack Trace Elements
 
-The strip throwable filter can remove defined stack trace elements from a throwable. It is possible to define packages and classes. Multiple definitions can be separated by a pipe `|`. Package definitions also include always all subpackages.
+The strip throwable filter can remove defined stack trace elements from a throwable. It is possible to define packages and classes. Multiple definitions can be separated by a pipe `|`. Package definitions also always include all subpackages.
 
 Example configuration:
 
@@ -318,7 +318,7 @@ INFO: Multiple lines
     Another line
 ```
 
-By default, stack trace elements of an exception are indented by a tab. The exception class name and description are not indented. However, the indentation depth, defined above, works in exactly the same way for exceptions as for multi-line text messages.
+By default, stack trace elements of an exception are indented by a tab. The exception class name and description are not indented. However, the indentation depth, defined above, works in the same way for exceptions as for multi-line text messages.
 
 ```java
 Logger.error(exception);
@@ -344,7 +344,7 @@ locale = en_US
 
 ## ProGuard
 
-tinylog can be used with ProGuard, but needs a few rules. Otherwise, dynamic loading of the logging provider, writers and policies won't work.
+tinylog can be used with ProGuard, but needs a few rules. Otherwise, dynamic loading of the logging provider, writers, and policies won't work.
 
 ```
 -keepnames interface org.tinylog.**
@@ -595,7 +595,7 @@ writer.policies = startup, daily: 03:00 # optional, default: startup
 writer.backups  = 100                   # optional
 ```
 
-The rolling file writer can also be used if several instances of an application should write to log files on the same machine. In this case, it is strongly recommended to include the process ID placeholder `{pid}` in the file path pattern to avoid any concurrent access to the same log files. The process ID placeholder ensures that each process has its own log file.
+The rolling file writer can also be used if several instances of an application should write to log files on the same machine. In this case, it is strongly recommended to include a process ID placeholder `{pid}` in the file path pattern to avoid any concurrent access to the same log files. The process ID placeholder ensures that each process has its own log file.
 
 ### Shared File Writer
 
