@@ -64,8 +64,6 @@ public class MyLogger {
 
 It is recommended to store the status of enabled severity levels as final booleans and test them before passing any log entries. This allows the JVM to easily identify which logging methods will never output anything at runtime and remove the calls. For this reason, the [performance](https://tinylog.org/v2/benchmark/#discarding) of tinylog 2 for disabled severity levels is identical to an invocation of an empty method that does nothing.
 
-Example:
-
 ```java
 package org.tinylog.example;
 
