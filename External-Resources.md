@@ -25,6 +25,9 @@ Example application for configuring tinylog via Typesafe's Config
 
 ## Articles and Tutorials
 
+[Improve Your Exceptions Logging with Tinylog 2.1](https://medium.com/@pmwmedia/improve-your-exceptions-logging-with-tinylog-2-1-e0a12fd645a5?source=friends_link&sk=467a3d6d907974ad011de313c7d3f2bf)  
+English article about clearer exceptions logging with tinylog 2.1 by Martin Winandy
+
 [tinylog 2.1: Java-Logging-Framework bringt übersichtlichere Exceptions](https://jaxenter.de/tools/tinylog-2-1-java-logging-framework-exceptions-92758)  
 German news article about the release of tinylog 2.1 by Martin Winandy
 
