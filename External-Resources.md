@@ -11,6 +11,9 @@ Writer for sending log messages to a GELF compatible server like Graylog2 or log
 [tinylog-android-example](https://github.com/pmwmedia/tinylog-android-example)  
 Example Android app for demonstrating logging with tinylog
 
+[tinylog-eclipse-plugin-example](https://github.com/pmwmedia/tinylog-eclipse-plugin-example)  
+Example Eclipse plug-in for using tinylog as logging framework 
+
 [tinylog-graal-example](https://github.com/pmwmedia/tinylog-graal-example)  
 Example with tinylog for creating a native image with GraalVM
 
