@@ -611,12 +611,12 @@ The shared file writer uses the standard charset of the Java virtual machine by 
 Example:
 
 ```properties
-writer          = shared file
-writer.level    = debug              # optional
-writer.format   = {level}: {message} # optional
-writer.file     = log.txt            # required, absolute or relative path
-writer.charset  = UTF-8              # optional
-writer.append   = true               # optional, default: false
+writer         = shared file
+writer.level   = debug              # optional
+writer.format  = {level}: {message} # optional
+writer.file    = log.txt            # required, absolute or relative path
+writer.charset = UTF-8              # optional
+writer.append  = true               # optional, default: false
 ```
 
 ## Writing Thread
