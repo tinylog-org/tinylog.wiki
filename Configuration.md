@@ -26,7 +26,7 @@ Example of overriding the severity level:
 java -jar -Dtinylog.writer.level=debug application.jar
 ```
 
-tinylog can also be configured programmatically by using the class `Configuration`. Individual properties can be set or overridden via `Configuration.set(String key, String value)`. A complete configuration can also be passed as a map via `Configuration.replace(Map<String, String> configuration)`. All properties that have already been set are overwritten. The configuration of tinylog is immutable, and as soon as the first log entry is issued, further configuration changes will be ignored. Unlike system properties, `Configuration` does expect all properties without a "tinylog." prefix (same as in `tinylog.properties`).
+tinylog can also be configured programmatically by using the class `Configuration`. Unlike system properties, `Configuration` does expect all properties without "tinylog." prefix (same as in `tinylog.properties`). Individual properties can be set or overridden via `Configuration.set(String key, String value)`. A complete configuration can also be passed as a map via `Configuration.replace(Map<String, String> configuration)`. All properties that have already been set are overwritten. The configuration of tinylog is immutable, and as soon as the first log entry is issued, further configuration changes will be silently ignored in tinylog 2.0 and 2.1. Since version 2.2, an `UnsupportedOperationException` will be thrown instead.
 
 ## Automatic Shutdown
 
