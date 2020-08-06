@@ -269,6 +269,7 @@ Placeholder             | Description
 {exception}             | Logged exception including stack trace
 {file}                  | Filename of the source file in which the log entry was issued
 {level}                 | Severity level of the log entry
+{level-code}            | Numeric code of the severity level of the log entry (`1` for error ... `5` for trace)
 {line}                  | Line number of the source file in which the log entry was issued
 {message}               | Logged message including exception and stack trace if present
 {message-only}          | Only logged message without exception and stack trace
