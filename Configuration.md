@@ -568,6 +568,8 @@ Placeholder  | Description
 
 Multiple placeholders can be combined in a file pattern, for example in `writer.file = /{date:yyyy}/{date:MM}/log-{pid}.{count}`. Here, the log files are created in a directory with the current year in a subdirectory with the current month. The log file name contains the process ID of the application. Log files with the same process ID are numbered consecutively for each process ID, starting with "0".
 
+Since tinylog 2.2, the rolling file writer can create a link that always points to the latest log file. The path and file name of the link can be set via the property `writer.latest`, for example `writer.latest = logs/latest.log`.
+
 When a new log file has to be started, it can be defined via policies. This can happen daily, after a specified file size and/or at startup. Multiple policies can be combined comma-separated with each other. The default is at startup. Out of the box, tinylog contains three different policies. However, it is also possible to implement a [custom policy](Extending#custom-policy).
 
 Policies       | Property Value | Description
@@ -589,6 +591,7 @@ writer          = rolling file
 writer.level    = debug                 # optional
 writer.format   = {level}: {message}    # optional
 writer.file     = log_{count}.txt       # required, absolute or relative path with placeholders
+writer.latest   = latest.log            # optional
 writer.charset  = UTF-8                 # optional
 writer.buffered = true                  # optional, default: false
 writer.policies = startup, daily: 03:00 # optional, default: startup
