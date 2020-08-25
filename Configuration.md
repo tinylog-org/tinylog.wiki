@@ -420,6 +420,15 @@ Logger.tag("SYSTEM").info("Hello World!"); // Output
 Logger.info("Hello World!");               // Ignored
 ```
 
+Since tinylog 2.2, it is possible to bind a writer to more than only one tag. Multiple tags can be assigned as a comma separated list.
+
+Example:
+
+```properties
+writer     = console
+writer.tag = SYSTEM, BACKEND, FRONTEND
+```
+
 A minus "-" can be used as placeholder for untagged log entries.
 
 Example:
