@@ -189,6 +189,12 @@ Configuration for activating the new custom logging provider in `tinylog.propert
 provider = system out
 ```
 
+Since tinylog 2.2, it is even possible to define multiple logging providers as a comma separated list:
+
+```properties
+provider = system out, tinylog
+```
+
 If no logging provider is configured, tinylog will forward log entries to all available logging providers.
 
 ## Custom Throwable Filter
