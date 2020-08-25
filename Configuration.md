@@ -265,7 +265,7 @@ Placeholder             | Description
 {class}                 | Fully-qualified name of the class in which the log entry was issued
 {class-name}            | Name of the class (without package) in which the log entry was issued
 {context: key}          | Value from [thread-based context](Logging#context-values) ("key" should be replaced by a real key)
-{date}                  | Date and time of issuing the log entry. Optionally there can be a custom date format pattern such as "{date: HH:mm:ss.SSS}". The date format pattern is compatible with [SimpleDateFormat](https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/text/SimpleDateFormat.html) and on Java 9 (or higher), also with [DateTimeFormatter](https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/time/format/DateTimeFormatter.html) that supports milliseconds and nanoseconds. The default date format pattern is "yyyy-MM-dd HH:mm:ss".
+{date}                  | Date and time of issuing the log entry. Optionally there can be a custom date format pattern such as `{date: HH:mm:ss.SSS}`. The date format pattern is compatible with [SimpleDateFormat](https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/text/SimpleDateFormat.html) and on Java 9 (or higher), also with [DateTimeFormatter](https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/time/format/DateTimeFormatter.html) that supports milliseconds and nanoseconds. The default date format pattern is "yyyy-MM-dd HH:mm:ss".
 {exception}             | Logged exception including stack trace
 {file}                  | Filename of the source file in which the log entry was issued
 {level}                 | Severity level of the log entry
@@ -282,6 +282,7 @@ Placeholder             | Description
 {thread}                | Name of the thread in which the log entry was issued
 {thread-id}             | ID of the thread in which the log entry was issued
 {timestamp}             | UNIX timestamp of issuing the log entry. By default, the timestamp is output in seconds. `{timestamp: milliseconds}` outputs the timestamp in milliseconds.
+{uptime}                | Total application uptime when the log entry was issued. The default format pattern is "HH:mm:ss". Optionally, it is also possible to define a custom format pattern such as `{uptime: d:HH:mm:ss.SSS}`. Supported tokens are "d" for days, "H" for hours, "m" for minutes, "s" for seconds, and "S" for fraction of second. Unlike [SimpleDateFormat](https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/text/SimpleDateFormat.html) and [DateTimeFormatter](https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/time/format/DateTimeFormatter.html), days are defined as 24 hours, even on days with time change. Text can be escaped by using single quotes like in `{uptime: H'h'mm}`. The highest defined time unit is never cut off. For example, in the previous example, '48h00' is output after 48 hours of uptime.
 
 Example:
 
