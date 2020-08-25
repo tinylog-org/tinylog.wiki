@@ -1,4 +1,76 @@
-tinylog is extendable. It is possible to develop custom logging APIs, logging providers, throwable filters, writers, and policies. How this works, what has to be considered, and what are the possibilities, are explained by means of examples.
+tinylog is extendable. It is possible to develop custom file converters, logging APIs, logging providers, throwable filters, writers, and policies. How this works, what has to be considered, and what are the possibilities, are explained by means of examples.
+
+## Custom File Converter
+
+A custom file converter can transform the output of rolling file writers and simply has to implement the interface [FileConverter](https://github.com/pmwmedia/tinylog/blob/v2.2/tinylog-impl/src/main/java/org/tinylog/converters/FileConverter.java) with its four methods.
+
+The file converter in the following example encrypts all written binary data by shifting each byte value by its position in the log file. The encryption algorithm is not secure but is a good and simple example to illustrate how to implement a custom file converter.
+
+```java
+package org.tinylog.example;
+
+import java.io.File;
+import org.tinylog.converters.FileConverter;
+
+public class CypherFileConverter implements FileConverter {
+
+	private long offset = 0;
+
+	@Override
+	public String getBackupSuffix() {
+		return null; // No additional file extension for backup files
+	}
+
+	@Override
+	public void open(String fileName) {
+		File file = new File(fileName);
+		offset = file.exists() ? file.length() : 0;
+	}
+
+	@Override
+	public byte[] write(byte[] data) {
+		byte[] encrypted = new byte[data.length];
+		for (int i = 0; i < data.length; ++i) {
+			encrypted[i] = (byte) ((Byte.toUnsignedLong(data[i]) + offset + i) % 256);
+		}
+		offset += encrypted.length;
+		return encrypted;
+ 	}
+
+	@Override
+	public void close() {
+		// Nothing to do when the writer is closing the current file
+	}
+
+	@Override
+	public void shutdown() {
+		// Nothing to do when tinylog is shutting down
+	}
+
+}
+```
+
+The getter `getBackupSuffix()` can return a file extension for backup files, if the converter deletes the orginal log file after closing it and creates a new file with an additional file extension. This is not the case in the example above. Therefore, it just returns `null`. However, the [GZIP file converter](https://github.com/pmwmedia/tinylog/blob/v2.2/tinylog-impl/src/main/java/org/tinylog/converters/GzipFileConverter.java), which comes directly with tinylog, makes use of this feature.
+
+Before the rolling file writer opens or creates a log file, the method `open()` is called. All data can be transformed in the method `write()` before it is written to the current log file. After the rolling file writer has closed the current log file, the method `close()` is called. Finally, the method `shutdown()` is called while tinylog is shutting down.
+
+Custom file converters have to be registered as a service so that tinylog can find them at runtime. If it does not yet exist, create the directory `META-INF/services` and insert a text file with the name `org.tinylog.converters.FileConverter`. In this text file, all custom file converters can be input line by line with their fully-qualified class names.
+
+For the new custom file converter, `META-INF/services/org.tinylog.converters.CypherFileConverter` would look like this:
+
+```
+org.tinylog.example.CypherFileConverter
+```
+
+Now the file converter is ready to be used. To use it in a configuration, the name of the file converter is derived from the class name. Spaces are inserted between the words, and "File Converter" disappears at the end. Hence, `CypherFileConverter` becomes `cypher`.
+
+Configuration for activating the new custom file converter in `tinylog.properties`:
+
+```properties
+writer         = rolling file
+writer.file    = output-{count}.log
+writer.convert = cypher
+```
 
 ## Custom Logging API
 
