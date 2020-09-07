@@ -589,7 +589,7 @@ Daily Policy   | daily          | Starts a new log file every day. The time can 
 Size Policy    | size           | Starts a new log file when the current file exceeds the defined maximum file size. The definition of the file size is mandatory. For example, `size: 10mb` would start a new log file when the current exceeds 10 MB.
 Startup Policy | startup        | Starts a new log file at every startup of the application.
 
-The maximum number of log files that should be kept can be configured via the property `writer.backups`. When the total number of log files exceed the configured number of backups, old log files will be deleted. If nothing has been configured, no log files will be deleted. 
+The maximum number of log files that should be kept can be configured via the property `writer.backups`. When the total number of log files exceed the configured number of backups, old log files will be deleted. If nothing has been configured, no log files will be deleted. Since tinylog 2.2, it is possible to compress backup log files by setting `writer.convert = gzip`.
 
 Optionally, the output can be buffered. In this case, new log entries are written to a buffer and output to the log file, together with a delay. This will be significantly faster, especially in connection with activation of the [writing thread](#writing-thread).
 
@@ -607,6 +607,7 @@ writer.charset  = UTF-8                 # optional
 writer.buffered = true                  # optional, default: false
 writer.policies = startup, daily: 03:00 # optional, default: startup
 writer.backups  = 100                   # optional
+writer.convert  = gzip                  # optional, no compression by default
 ```
 
 The rolling file writer can also be used if several instances of an application should write to log files on the same machine. In this case, it is strongly recommended to include a process ID placeholder `{pid}` in the file path pattern to avoid any concurrent access to the same log files. The process ID placeholder ensures that each process has its own log file.
