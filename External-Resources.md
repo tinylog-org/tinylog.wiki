@@ -28,6 +28,9 @@ Example application for configuring tinylog via Typesafe's Config
 
 ## Articles and Tutorials
 
+[Java-Logging-Framework tinylog 2.2 komprimiert Log-Dateien mit GZIP](https://www.heise.de/news/Java-Logging-Framework-tinylog-2-2-komprimiert-Log-Dateien-mit-GZIP-4939451.html)  
+German news article about the release of tinylog 2.2 by Alexander Neumann
+
 [Improve Your Exceptions Logging with Tinylog 2.1](https://medium.com/@pmwmedia/improve-your-exceptions-logging-with-tinylog-2-1-e0a12fd645a5?source=friends_link&sk=467a3d6d907974ad011de313c7d3f2bf)  
 English article about clearer exceptions logging with tinylog 2.1 by Martin Winandy
 
