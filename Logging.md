@@ -199,13 +199,13 @@ TaggedLogger logger = Logger.tag(null);
 
 ## Context Values
 
-tinylog has a thread-based context for enriching log entries with additional values. Stored values are only visible for the thread in which a value has been set, and its child threads. For example, context values can be output as part of the [format pattern](Configuration#format-pattern).
+tinylog has a thread-based context for enriching log entries with additional values. Context values can be output as part of the [format pattern](Configuration#format-pattern). Stored values are only visible for the thread in which a value has been set, and its child threads.
 
  ```java
 ThreadContext.put("user", name);
 ```
 
-Stored values are present, provided they are not explicitly removed. Therefore, the thread context should be cleared before a thread is returned to a thread pool. This is not necessary for threads that are not reused.
+Stored values are present until they are explicitly removed. Therefore, the thread context should be cleared before a thread is returned to a thread pool. This is not necessary for threads that are not reused.
 
  ```java
 ThreadContext.clear();
