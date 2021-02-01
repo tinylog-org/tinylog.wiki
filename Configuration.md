@@ -366,7 +366,7 @@ level = info # optional, default: trace
 
 It is also possible to define the maximum logging level for a particular [writer](#writers) to limit the log messages output by that writer. For example, setting `writer1.level=info` and `writer2.level=warn` alongside `level=debug` results in writer1 only logging messages at level info and higher and writer2 logging at warn or higher.
 
-Note that the behavior of `writer.level=xxx` is different to `level=xxx`. `writer.level` defines the maximum log level for the writer itself, which cannot be overridden for specific packages or classes, whereas `level` defines the default log level, which can have package or class specific log level overrides.
+Note that the behavior of `writer.level=xxx` is different to `level=xxx`. However, `writer.level` defines the maximum log level for the writer itself, which cannot be overridden for specific packages or classes, whereas `level` defines the default log level, which can have package or class specific log level overrides.
 
 Example:
 
