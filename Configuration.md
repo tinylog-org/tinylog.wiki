@@ -432,6 +432,15 @@ writer     = console
 writer.tag = SYSTEM, BACKEND, FRONTEND
 ```
 
+A particular severity level can be defined for each tag since tinylog 2.3. For this purpose, the severity level has to be appended to the corresponding tag, separated by an "@" character. For tags without a defined severity level, tinylog uses the general severity level of the writer or the global severity level respectively.
+
+Example:
+
+```properties
+writer     = console
+writer.tag = SYSTEM@warn, BACKEND, FRONTEND@debug
+```
+
 A minus "-" can be used as placeholder for untagged log entries.
 
 Example:
