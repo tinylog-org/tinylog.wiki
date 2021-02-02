@@ -504,7 +504,7 @@ writer.format = {level}: {message} # optional
 writer.stream = err                # "err" or "out", optional
 ```
 
-Since tinylog 2.3, it is also possible to define the severity level threshold for using the standard error stream. For example, the configuration property `writer.stream = err@INFO` causes all log entries with the severity levels INFO, WARN, and ERROR to be written to the standard error stream and all log entries with the severity levels TRACE and DEBUG to be written to the standard output stream.
+Since tinylog 2.3, it is also possible to define the severity level threshold for using the standard error stream. For example, the configuration property `writer.stream=err@INFO` causes all log entries with the severity levels INFO, WARN, and ERROR to be written to the standard error stream and all log entries with the severity levels TRACE and DEBUG to be written to the standard output stream.
 
 ### File Writer
 
