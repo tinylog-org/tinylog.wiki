@@ -493,7 +493,7 @@ The definition of [format patterns](#format-pattern) and [severity levels](#seve
 
 ### Console Writer
 
-The console writer is the default writer of tinylog, and writes log entries to the console. By default, warnings and errors are written to the standard error stream ([System.err](http://docs.oracle.com/javase/10/docs/api/java/lang/System.html#err)), and all other severity levels to the standard output stream ([System.out](http://docs.oracle.com/javase/10/docs/api/java/lang/System.html#out)). The streams are configurable, and it is possible to output all log entries to the same stream, regardless of their severity level.
+The console writer is the default writer of tinylog, and writes log entries to the console. By default, warnings and errors are written to the standard error stream ([System.err](https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/System.html#err)), and all other severity levels to the standard output stream ([System.out](https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/System.html#out)). The streams are configurable, and it is possible to output all log entries to the same stream, regardless of their severity level.
 
 Example:
 
