@@ -46,7 +46,7 @@ German news article about the release of tinylog 2.0 by Alexander Neumann
 [TinyLog – Lightweight Java Logging Framework Tutorial](https://www.journaldev.com/31579/tinylog-lightweight-java-logging-framework-tutorial)  
 English tutorial for tinylog 2 by Pankaj
 
-[Better logging with TinyLog 2](https://www.jworks.io/java-logging-tinylog/)  
+[Better logging with TinyLog 2](https://dzone.com/articles/better-logging-with-tinylog-2)  
 English article about tinylog 2 by Erik Pragt
 
 [Welches Logging-Framework für Java nutzen?](https://blog.doubleslash.de/welches-logging-framework-fuer-java-nutzen/)  
