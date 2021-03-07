@@ -1,4 +1,49 @@
-tinylog is extendable. It is possible to develop custom file converters, logging APIs, logging providers, throwable filters, writers, and policies. How this works, what has to be considered, and what are the possibilities, are explained by means of examples.
+tinylog is extendable. It is possible to develop custom configuration loaders, file converters, logging APIs, logging providers, throwable filters, writers, and policies. How this works, what has to be considered, and what are the possibilities, are explained by means of examples.
+
+## Custom Configuration Loader
+
+By default, tinylog load its configuration from a properties file. However, it is possible to support other file formats such as JSON or YAML by writing a custom configuration loader that implements the [ConfigurationLoader](https://github.com/pmwmedia/tinylog/blob/v2.3/tinylog-api/src/main/java/org/tinylog/configuration/ConfigurationLoader.java) interface.
+
+The configuration loader in the following example is a simplified version of tinylog's [PropertiesConfigurationLoader](https://github.com/pmwmedia/tinylog/blob/v2.3/tinylog-api/src/main/java/org/tinylog/configuration/PropertiesConfigurationLoader.java). It just loads the configuration from tinylog.properties form the class path.
+
+```java
+package org.tinylog.example;
+
+import org.tinylog.configuration.ConfigurationLoader;
+import org.tinylog.runtime.RuntimeProvider;
+
+import java.io.IOException;
+import java.io.InputStream;
+import java.util.Properties;
+
+public class PropertiesConfigurationLoader implements ConfigurationLoader {
+
+	@Override
+	public Properties load() throws IOException {
+		Properties properties = new Properties();
+
+		ClassLoader classLoader = RuntimeProvider.getClassLoader();
+		try (InputStream stream = classLoader.getResourceAsStream("tinylog.properties")) {
+			if (stream != null) {
+				properties.load(stream);
+			}
+		}
+
+		return properties;
+	}
+
+}
+````
+
+More advanced examples for loading the configuration from a JSON or YAML file can be found in the GitHub repository [tinylog_extra_stuff](https://github.com/Git5000/tinylog_extra_stuff/tree/main/tinylog-extra/src/main/java/org/tinylog/extra/configuration).
+
+Custom configuration loaders have to be registered as a service so that tinylog can find them at runtime. If it does not yet exist, create the directory `META-INF/services` and insert a text file with the name `org.tinylog.configuration.ConfigurationLoader`. In this text file, your csutom configuration loaders can be input with its fully-qualified class name.
+
+For the new custom configuration loader, `META-INF/services/org.tinylog.configuration.ConfigurationLoader` would look like this:
+
+```
+org.tinylog.example.PropertiesConfigurationLoader
+```
 
 ## Custom File Converter
 
