@@ -37,7 +37,7 @@ public class PropertiesConfigurationLoader implements ConfigurationLoader {
 
 More advanced examples for loading the configuration from a JSON or YAML file can be found in the GitHub repository [tinylog_extra_stuff](https://github.com/Git5000/tinylog_extra_stuff/tree/main/tinylog-extra/src/main/java/org/tinylog/extra/configuration).
 
-Custom configuration loaders have to be registered as a service so that tinylog can find them at runtime. If it does not yet exist, create the directory `META-INF/services` and insert a text file with the name `org.tinylog.configuration.ConfigurationLoader`. In this text file, your csutom configuration loaders can be input with its fully-qualified class name.
+Custom configuration loaders have to be registered as a service so that tinylog can find them at runtime. If it does not yet exist, create the directory `META-INF/services` and insert a text file with the name `org.tinylog.configuration.ConfigurationLoader`. In this text file, your custom configuration loaders can be input with its fully-qualified class name.
 
 For the new custom configuration loader, `META-INF/services/org.tinylog.configuration.ConfigurationLoader` would look like this:
 
@@ -101,7 +101,7 @@ Before the rolling file writer opens or creates a log file, the method `open()` 
 
 Custom file converters have to be registered as a service so that tinylog can find them at runtime. If it does not yet exist, create the directory `META-INF/services` and insert a text file with the name `org.tinylog.converters.FileConverter`. In this text file, all custom file converters can be input line by line with their fully-qualified class names.
 
-For the new custom file converter, `META-INF/services/org.tinylog.converters.CypherFileConverter` would look like this:
+For the new custom file converter, `META-INF/services/org.tinylog.converters.FileConverter` would look like this:
 
 ```
 org.tinylog.example.CypherFileConverter
