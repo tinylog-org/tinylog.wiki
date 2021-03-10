@@ -11,22 +11,22 @@ Configuration loader for YAML and JSON properties files
 
 ## Example Projects
 
-[tinylog-android-example](https://github.com/pmwmedia/tinylog-android-example)  
+[tinylog-android-example](https://github.com/tinylog-org/tinylog-android-example)  
 Example Android app for demonstrating logging with tinylog
 
-[tinylog-eclipse-plugin-example](https://github.com/pmwmedia/tinylog-eclipse-plugin-example)  
+[tinylog-eclipse-plugin-example](https://github.com/tinylog-org/tinylog-eclipse-plugin-example)  
 Example Eclipse plug-in for using tinylog as logging framework 
 
-[tinylog-graal-example](https://github.com/pmwmedia/tinylog-graal-example)  
+[tinylog-graal-example](https://github.com/tinylog-org/tinylog-graal-example)  
 Example with tinylog for creating a native image with GraalVM
 
-[tinylog-java-ee-example](https://github.com/pmwmedia/tinylog-java-ee-example)  
+[tinylog-java-ee-example](https://github.com/tinylog-org/tinylog-java-ee-example)  
 Example Java EE application for logging with tinylog
 
-[tinylog-spring-boot-example](https://github.com/pmwmedia/tinylog-spring-boot-example)  
+[tinylog-spring-boot-example](https://github.com/tinylog-org/tinylog-spring-boot-example)  
 Example Spring Boot application for logging with tinylog
 
-[tinylog-typesafe-config-example](https://github.com/pmwmedia/tinylog-typesafe-config-example)  
+[tinylog-typesafe-config-example](https://github.com/tinylog-org/tinylog-typesafe-config-example)  
 Example application for configuring tinylog via Typesafe's Config
 
 ## Articles and Tutorials

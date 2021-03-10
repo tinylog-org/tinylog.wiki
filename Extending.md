@@ -2,9 +2,9 @@ tinylog is extendable. It is possible to develop custom configuration loaders, f
 
 ## Custom Configuration Loader
 
-By default, tinylog load its configuration from a properties file. However, it is possible to support other file formats such as JSON or YAML by writing a custom configuration loader that implements the [ConfigurationLoader](https://github.com/pmwmedia/tinylog/blob/v2.3/tinylog-api/src/main/java/org/tinylog/configuration/ConfigurationLoader.java) interface.
+By default, tinylog load its configuration from a properties file. However, it is possible to support other file formats such as JSON or YAML by writing a custom configuration loader that implements the [ConfigurationLoader](https://github.com/tinylog-org/tinylog/blob/v2.3/tinylog-api/src/main/java/org/tinylog/configuration/ConfigurationLoader.java) interface.
 
-The configuration loader in the following example is a simplified version of tinylog's [PropertiesConfigurationLoader](https://github.com/pmwmedia/tinylog/blob/v2.3/tinylog-api/src/main/java/org/tinylog/configuration/PropertiesConfigurationLoader.java). It just loads the configuration from tinylog.properties form the class path.
+The configuration loader in the following example is a simplified version of tinylog's [PropertiesConfigurationLoader](https://github.com/tinylog-org/tinylog/blob/v2.3/tinylog-api/src/main/java/org/tinylog/configuration/PropertiesConfigurationLoader.java). It just loads the configuration from tinylog.properties form the class path.
 
 ```java
 package org.tinylog.example;
@@ -47,7 +47,7 @@ org.tinylog.example.PropertiesConfigurationLoader
 
 ## Custom File Converter
 
-A custom file converter can transform the output of rolling file writers and simply has to implement the interface [FileConverter](https://github.com/pmwmedia/tinylog/blob/v2.2/tinylog-impl/src/main/java/org/tinylog/converters/FileConverter.java) with its four methods.
+A custom file converter can transform the output of rolling file writers and simply has to implement the interface [FileConverter](https://github.com/tinylog-org/tinylog/blob/v2.2/tinylog-impl/src/main/java/org/tinylog/converters/FileConverter.java) with its four methods.
 
 The file converter in the following example encrypts all written binary data by shifting each byte value by its position in the log file. The encryption algorithm is not secure but is a good and simple example to illustrate how to implement a custom file converter.
 
@@ -95,7 +95,7 @@ public class CypherFileConverter implements FileConverter {
 }
 ```
 
-The getter `getBackupSuffix()` can return a file extension for backup files, if the converter deletes the orginal log file after closing it and creates a new file with an additional file extension. This is not the case in the example above. Therefore, it just returns `null`. However, the [GZIP file converter](https://github.com/pmwmedia/tinylog/blob/v2.2/tinylog-impl/src/main/java/org/tinylog/converters/GzipFileConverter.java), which comes directly with tinylog, makes use of this feature.
+The getter `getBackupSuffix()` can return a file extension for backup files, if the converter deletes the orginal log file after closing it and creates a new file with an additional file extension. This is not the case in the example above. Therefore, it just returns `null`. However, the [GZIP file converter](https://github.com/tinylog-org/tinylog/blob/v2.2/tinylog-impl/src/main/java/org/tinylog/converters/GzipFileConverter.java), which comes directly with tinylog, makes use of this feature.
 
 Before the rolling file writer opens or creates a log file, the method `open()` is called. All data can be transformed in the method `write()` before it is written to the current log file. After the rolling file writer has closed the current log file, the method `close()` is called. Finally, the method `shutdown()` is called while tinylog is shutting down.
 
@@ -119,7 +119,7 @@ writer.convert = cypher
 
 ## Custom Logging API
 
-Log entries can be provided by any logging API to tinylog's logging back-end. There are already multiple [third-party logging APIs](https://tinylog.org/v2/download/#third-party-logging-api) for tinylog, and a good and easy real world example of a custom logging API is [jcl-tinylog](https://github.com/pmwmedia/tinylog/tree/v2.2/jcl-tinylog/src/main) in tinylog's GitHub repository.
+Log entries can be provided by any logging API to tinylog's logging back-end. There are already multiple [third-party logging APIs](https://tinylog.org/v2/download/#third-party-logging-api) for tinylog, and a good and easy real world example of a custom logging API is [jcl-tinylog](https://github.com/tinylog-org/tinylog/tree/v2.2/jcl-tinylog/src/main) in tinylog's GitHub repository.
 
 A custom logger can pass log entries to tinylog's logging back-end via [LoggingProvider.log()](https://tinylog.org/v2/javadoc/org/tinylog/provider/LoggingProvider.html#log-int-java.lang.String-org.tinylog.Level-java.lang.Throwable-org.tinylog.format.MessageFormatter-java.lang.Object-java.lang.Object...-). The `log()` method accepts the following parameters:
 
@@ -213,7 +213,7 @@ public class MyLogger {
 
 ## Custom Logging Provider
 
-All log entries, issued by any logging API of tinylog, are processed by a logging provider. Logging provider implementations can be, for example, a logging framework back-end or an adapter. A custom logging provider only needs to implement the interface [LoggingProvider](https://github.com/pmwmedia/tinylog/blob/v2.2/tinylog-api/src/main/java/org/tinylog/provider/LoggingProvider.java) with its seven methods and provide a public default constructor without any arguments.
+All log entries, issued by any logging API of tinylog, are processed by a logging provider. Logging provider implementations can be, for example, a logging framework back-end or an adapter. A custom logging provider only needs to implement the interface [LoggingProvider](https://github.com/tinylog-org/tinylog/blob/v2.2/tinylog-api/src/main/java/org/tinylog/provider/LoggingProvider.java) with its seven methods and provide a public default constructor without any arguments.
 
 The example implementation below will output all log entries with severity level info and higher to `System.out`.
 
@@ -317,7 +317,7 @@ If no logging provider is configured, tinylog will forward log entries to all av
 ## Custom Throwable Filter
 
 
-A custom throwable filter, for transforming exceptions and stack traces, simply has to implement the interface [ThrowableFilter](https://github.com/pmwmedia/tinylog/blob/v2.2/tinylog-impl/src/main/java/org/tinylog/throwable/ThrowableFilter.java) with its single method. A potential argument from the configuration is passed as a string. Therefore, every throwable filter has to provide a public constructor that accepts a string, even if it is not configurable.
+A custom throwable filter, for transforming exceptions and stack traces, simply has to implement the interface [ThrowableFilter](https://github.com/tinylog-org/tinylog/blob/v2.2/tinylog-impl/src/main/java/org/tinylog/throwable/ThrowableFilter.java) with its single method. A potential argument from the configuration is passed as a string. Therefore, every throwable filter has to provide a public constructor that accepts a string, even if it is not configurable.
 
 The example below shows a simple non-configurable throwable filter that strips the package part from the exception class name and all class names in the stack trace.
 
@@ -380,7 +380,7 @@ exception = package strip
 
 ## Custom Writer
 
-A custom writer simply has to implement the interface [Writer](https://github.com/pmwmedia/tinylog/blob/v2.2/tinylog-impl/src/main/java/org/tinylog/writers/Writer.java) with its four methods. Potential properties from the configuration are passed as `Map<String, String>`. Therefore, every writer has to provide a public constructor that accepts a string map. Kotlin developers must be careful to use `java.util.Map` and not `kotlin.collections.Map` by accident. Otherwise, tinylog cannot find the writer at runtime.
+A custom writer simply has to implement the interface [Writer](https://github.com/tinylog-org/tinylog/blob/v2.2/tinylog-impl/src/main/java/org/tinylog/writers/Writer.java) with its four methods. Potential properties from the configuration are passed as `Map<String, String>`. Therefore, every writer has to provide a public constructor that accepts a string map. Kotlin developers must be careful to use `java.util.Map` and not `kotlin.collections.Map` by accident. Otherwise, tinylog cannot find the writer at runtime.
 
 The example below shows a simple writer that just outputs all log entries via `System.out`.
 
@@ -443,7 +443,7 @@ writer           = system out
 writer.delimiter = ::
 ```
 
-Instead of only defining a delimiter for the output of log entries, the output should usually be completely freely configurable as a format pattern. The class [AbstractFormatPatternWriter](https://github.com/pmwmedia/tinylog/blob/v2.2/tinylog-impl/src/main/java/org/tinylog/writers/AbstractFormatPatternWriter.java) provides this functionality out of the box, and also computes all required log entry values automatically. This simplifies the implementation of the writer with support for format patterns.
+Instead of only defining a delimiter for the output of log entries, the output should usually be completely freely configurable as a format pattern. The class [AbstractFormatPatternWriter](https://github.com/tinylog-org/tinylog/blob/v2.2/tinylog-impl/src/main/java/org/tinylog/writers/AbstractFormatPatternWriter.java) provides this functionality out of the box, and also computes all required log entry values automatically. This simplifies the implementation of the writer with support for format patterns.
 
 ```java
 package org.tinylog.example;
@@ -482,11 +482,11 @@ writer           = system out
 writer.format    = {level} :: {message}
 ```
 
-The class [AbstractFormatPatternWriter](https://github.com/pmwmedia/tinylog/blob/v2.2/tinylog-impl/src/main/java/org/tinylog/writers/AbstractFormatPatternWriter.java) also provides utility methods to write log entries to files. A good example is the [FileWriter](https://github.com/pmwmedia/tinylog/blob/v2.2/tinylog-impl/src/main/java/org/tinylog/writers/FileWriter.java) for understanding how to write log entries to files in a simple and safe way, by using the tinylog framework. 
+The class [AbstractFormatPatternWriter](https://github.com/tinylog-org/tinylog/blob/v2.2/tinylog-impl/src/main/java/org/tinylog/writers/AbstractFormatPatternWriter.java) also provides utility methods to write log entries to files. A good example is the [FileWriter](https://github.com/tinylog-org/tinylog/blob/v2.2/tinylog-impl/src/main/java/org/tinylog/writers/FileWriter.java) for understanding how to write log entries to files in a simple and safe way, by using the tinylog framework. 
 
 ## Custom Policy
 
-A custom policy for the rolling file writer simply has to implement the interface [Policy](https://github.com/pmwmedia/tinylog/blob/v2.2/tinylog-impl/src/main/java/org/tinylog/policies/Policy.java) with its three methods. A potential argument from the configuration is passed as a string. Therefore, every policy has to provide a public constructor that accepts a string.
+A custom policy for the rolling file writer simply has to implement the interface [Policy](https://github.com/tinylog-org/tinylog/blob/v2.2/tinylog-impl/src/main/java/org/tinylog/policies/Policy.java) with its three methods. A potential argument from the configuration is passed as a string. Therefore, every policy has to provide a public constructor that accepts a string.
 
 The example below shows a simple policy that randomly decides whether the current log file should be continued, or a new one started. The method `continueExistingFile()` is called to determine whether an already existing log file should be continued, and `continueCurrentFile()` to determine whether a new log entry can be still written to the current log file. After starting a new log file by any policy, the third method `reset()` is called.
 

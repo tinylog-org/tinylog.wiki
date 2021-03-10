@@ -1,4 +1,4 @@
-1. Download the latest version of tinylog 2 from [GitHub](https://github.com/pmwmedia/tinylog/releases) and add `tinylog-api.jar` and `tinylog-impl.jar` to your classpath. If you use a build tool such as Maven or Gradle, you can add both JAR files as [dependencies](https://search.maven.org/search?q=g:org.tinylog).
+1. Download the latest version of tinylog 2 from [GitHub](https://github.com/tinylog-org/tinylog/releases) and add `tinylog-api.jar` and `tinylog-impl.jar` to your classpath. If you use a build tool such as Maven or Gradle, you can add both JAR files as [dependencies](https://search.maven.org/search?q=g:org.tinylog).
 
 2. Add a logging statement to your application:
 
