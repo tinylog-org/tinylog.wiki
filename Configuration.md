@@ -467,6 +467,8 @@ Writer                                      | Property Value | Description
 [Logcat Writer](#logcat-writer)             | logcat         | Forwards log entries to Android's native logging system
 [Rolling File Writer](#rolling-file-writer) | rolling file   | Like _File Writer_ but uses multiple files by rotating them
 [Shared File Writer](#shared-file-writer)   | shared file    | Like _File Writer_ but supports writing of multiple instances of an application to the same file
+[JSON Writer](#json-writer)                 | json           | Writes log entries to a json file
+
 
 Example:
 
@@ -640,6 +642,21 @@ writer         = shared file
 writer.level   = debug              # optional
 writer.format  = {level}: {message} # optional
 writer.file    = log.txt            # required, absolute or relative path
+writer.charset = UTF-8              # optional
+writer.append  = true               # optional, default: false
+```
+
+### JSON Writer
+
+The JSON writer writes log entries to a defined json file.
+
+Example:
+
+```properties
+writer         = json
+writer.level   = debug              # optional
+writer.format  = {level}: {message} # optional
+writer.file    = log.json            # required, absolute or relative path
 writer.charset = UTF-8              # optional
 writer.append  = true               # optional, default: false
 ```
