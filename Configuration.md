@@ -599,6 +599,7 @@ When a new log file has to be started, it can be defined via policies. This can 
 Policies       | Property Value | Description
 :--------------|:-------------- |:------------
 Daily Policy   | daily          | Starts a new log file every day. The time can be defined in 24-hour clock time format, such as: `daily: 03:00`. The default is at midnight (00:00).
+Monthly Policy | monthly        | Starts a new log file on the first day of each month. The time can be defined in 24-hour clock time format, such as: `monthly: 03:00`. The default is at midnight (00:00). This policy is available for tinylog 2.3 and later.
 Size Policy    | size           | Starts a new log file when the current file exceeds the defined maximum file size. The definition of the file size is mandatory. For example, `size: 10mb` would start a new log file when the current exceeds 10 MB.
 Startup Policy | startup        | Starts a new log file at every startup of the application.
 
