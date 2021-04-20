@@ -31,6 +31,9 @@ Example application for configuring tinylog via Typesafe's Config
 
 ## Articles and Tutorials
 
+[tinylog 2.3: Logging-Ausgaben detailliert konfigurieren](https://jaxenter.de/java/tinylog-2-3-100145)  
+German news article about the release of tinylog 2.3 by Martin Winandy
+
 [Java-Logging-Framework tinylog 2.2 komprimiert Log-Dateien mit GZIP](https://www.heise.de/news/Java-Logging-Framework-tinylog-2-2-komprimiert-Log-Dateien-mit-GZIP-4939451.html)  
 German news article about the release of tinylog 2.2 by Alexander Neumann
 
