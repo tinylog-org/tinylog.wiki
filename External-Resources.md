@@ -7,7 +7,7 @@ Writer for sending log messages to HUMIO using the Ingest API
 Writer for sending log messages to a GELF compatible server like Graylog2 or logstash
 
 [tinylog2-extra-stuff](https://github.com/Git5000/tinylog_extra_stuff)  
-Configuration loader for YAML and JSON properties files
+Configuration loader for YAML and JSON configuration files
 
 ## Example Projects
 
