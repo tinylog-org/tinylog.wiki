@@ -463,7 +463,8 @@ Writer                                      | Property Value | Description
 :------------------------------------------ |:-------------- |:------------
 [Console Writer](#console-writer)           | console        | Writes log entries to the console
 [File Writer](#file-writer)                 | file           | Writes log entries to a defined file
-[Jdbc Writer](#jdbc-writer)                 | jdbc           | Inserts log entries into a SQL database
+[JDBC Writer](#jdbc-writer)                 | jdbc           | Inserts log entries into a SQL database
+[JSON Writer](#json-writer)                 | json           | Writes log entries to a JSON file (available since tinylog 2.4)
 [Logcat Writer](#logcat-writer)             | logcat         | Forwards log entries to Android's native logging system
 [Rolling File Writer](#rolling-file-writer) | rolling file   | Like _File Writer_ but uses multiple files by rotating them
 [Shared File Writer](#shared-file-writer)   | shared file    | Like _File Writer_ but supports writing of multiple instances of an application to the same file
@@ -566,6 +567,30 @@ writer.batch           = true                                # optional, default
 writer.field.TIMESTAMP = date                                # short for {date}
 writer.field.LEVEL     = level                               # short for {level}
 writer.field.MESSAGE   = {class}.{method}() {message}
+```
+
+### JSON Writer
+
+The JSON writer writes log entries as JSON to a defined file and is available since tinylog 2.4. The required properties are `writer.file` for the absolute or relative path to a log file and `writer.field.*` for all fields to output. The property name of the fields to be output starts with `writer.field` and ends with the field name for the name-value pair to be output. For example, the name-value pair `writer.field.level = {level}` would be written as `"level": "INFO"` into the JSON file. The property value can be any kind of format pattern. Even complex format patterns with multiple placeholders such as `writer.field.MESSAGE = {class}.{method}() {message}` are supported. If a format pattern contains only one placeholder, the curly brackets are optional. For example, `writer.field.level = {level}` and `writer.field.level = level` are identical.
+
+Optionally, the output can be buffered. In this case, new log entries are written to a buffer and output to the log file, together with a delay. This will be significantly faster, especially in connection with activation of the [writing thread](#writing-thread).
+
+By default, an existing log file is overwritten at startup. However, the append mode can be enabled to have an endless log file that is continued at startup.
+
+The JSON writer uses the standard charset of the Java virtual machine by default. However, it is possible to configure any charset that is supported by the current Java virtual machine. Since Java 7, the charsets US-ASCII, ISO-8859-1, UTF-8, and UTF-16 are guaranteed to be available on every implementation of the Java platform.
+
+Example:
+
+```properties
+writer               = json
+writer.level         = debug              # optional
+writer.file          = log.json           # required, absolute or relative path
+writer.field.level   = level              # short for {level}
+writer.field.source  = {class}.{method}()
+writer.field.message = message            # short for {message}
+writer.charset       = UTF-8              # optional
+writer.append        = true               # optional, default: false
+writer.buffered      = true               # optional, default: false
 ```
 
 ### Logcat Writer
