@@ -34,6 +34,9 @@ Example application for configuring tinylog via Typesafe's Config
 [tinylog 2.3: Logging-Ausgaben detailliert konfigurieren](https://jaxenter.de/java/tinylog-2-3-100145)  
 German news article about the release of tinylog 2.3 by Martin Winandy
 
+[Tinylog - Simple example with Rolling File Writer](https://ckinan.com/blog/tinylog-simple-example-rolling-file-writer/)  
+English tutorial about using the rolling file writer with tinylog 2 by Cesar Kina
+
 [Java-Logging-Framework tinylog 2.2 komprimiert Log-Dateien mit GZIP](https://www.heise.de/news/Java-Logging-Framework-tinylog-2-2-komprimiert-Log-Dateien-mit-GZIP-4939451.html)  
 German news article about the release of tinylog 2.2 by Alexander Neumann
 
