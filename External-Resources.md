@@ -58,7 +58,7 @@ English article about tinylog 2 by Erik Pragt
 [Welches Logging-Framework für Java nutzen?](https://blog.doubleslash.de/welches-logging-framework-fuer-java-nutzen/)  
 German comparison of multiple logging frameworks including tinylog 2
 
-[TinyLog Tutorial](https://mkyong.com/logging/tinylog-tutorial/)  
+[tinyLog Tutorial](https://mkyong.com/logging/tinylog-tutorial/)  
 English tutorial for tinylog 2 by Mkyong
 
 ## Videos
