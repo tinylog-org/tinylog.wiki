@@ -191,6 +191,12 @@ If a tag is used extensively, an instance of a tagged logger can be held:
 TaggedLogger logger = Logger.tag("SYSTEM");
 ```
 
+Since tinylog 2.4, it is even possible to create a logger with multiple tags that issue each log entry to all defined tags:
+
+```java
+TaggedLogger logger = Logger.tags("FOO", "BAR", "BAZ");
+```
+
 Usually, the static logger is used for issuing untagged log entries. However, it is also possible to obtain an untagged logger instance that works exactly like the static logger:
 
 ```java
