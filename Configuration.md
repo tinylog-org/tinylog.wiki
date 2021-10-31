@@ -259,6 +259,8 @@ java.lang.RuntimeException: java.lang.ClassNotFoundException: com.mysql.jdbc.Dri
 
 A format pattern describes the format for outputting log entries. The default format pattern for the console writer and all file based writers is `{date} [{thread}] {class}.{method}()\n{level}: {message}`.
 
+### Placeholders
+
 Placeholder             | Description
 :---------------------- |:------------
 {closing-curly-bracket} | Closing curly bracket: "}"
@@ -291,14 +293,32 @@ writer        = console
 writer.format = {level}: {class}.{method}()\t{message}
 ```
 
-Optionally, the minimum size of a placeholder or a group of placeholders can be defined. For example, this is useful to format placeholders as columns.
+### Size
 
-Example:
+Optionally, the size of a placeholder or a group of placeholders can be defined. All tinylog versions support the definition of a minimum size. Since tinylog 2.4, it is also possible to define a fixed size or a maximum size.
+
+When defining a minimum size, additional spaces are appended to the end of a placeholder value until the defined minimum size is reached. If the placeholder value has the same or a larger number of characters than the defined minimum size, no spaces are appended. In the example below, the severity level `INFO` would be formatted as `INFO:··` for example.
 
 ```properties
 writer        = console
 writer.format = {{level}:|min-size=8} {message}
 ```
+
+When defining the maximum size, the first characters of a placeholder value are dropped until the defined maximum size is reached. If the placeholder value has the same or a smaller number of characters than the defined maximum size, no characters are dropped. In the example below, the class name `com.foo.MyClass` will be formatted as `.foo.MyClass` for example.
+
+```properties
+writer        = console
+writer.format = {class|max-size=12}: {message}
+```
+
+The fixed size definition combines the functionality of the minimum and maximum size definitions to ensure that placeholder values have always exactly the same size. This can be useful for formatting placeholders as columns. In the example below, the thread `main` will be formatted as `main··` and the thread `Worker-43` as `ker-43` for example.
+
+```properties
+writer        = console
+writer.format = {thread|size=6}: {message}
+```
+
+### Indentation
 
 The indentation depth of new lines of a multi-line message is configurable. Each line will be indented by the defined number of spaces. Additionally, each tab at the beginning of a line will be replaced by the defined number of spaces.
 
