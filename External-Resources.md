@@ -31,6 +31,9 @@ Example application for configuring tinylog via Typesafe's Config
 
 ## Articles and Tutorials
 
+[tinylog Tutorial](https://mkyong.com/logging/tinylog-tutorial/)
+English tutorial about the main features of tinylog 2 with GitHub source code examples by kyong
+
 [tinylog 2.3: Logging-Ausgaben detailliert konfigurieren](https://jaxenter.de/java/tinylog-2-3-100145)  
 German news article about the release of tinylog 2.3 by Martin Winandy
 
