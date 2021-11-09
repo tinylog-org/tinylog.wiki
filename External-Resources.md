@@ -31,6 +31,12 @@ Example application for configuring tinylog via Typesafe's Config
 
 ## Articles and Tutorials
 
+[tinylog Tutorial](https://mkyong.com/logging/tinylog-tutorial/)  
+English tutorial about the main features of tinylog 2 with GitHub source code examples by mkyong
+
+[tinylog 2.3: Logging-Ausgaben detailliert konfigurieren](https://web.archive.org/web/20210420130107/https://jaxenter.de/java/tinylog-2-3-100145)  
+German news article about the release of tinylog 2.3 by Martin Winandy
+
 [Tinylog - Simple example with Rolling File Writer](https://ckinan.com/blog/tinylog-simple-example-rolling-file-writer/)  
 English tutorial about using the rolling file writer with tinylog 2 by Cesar Kina
 
@@ -54,9 +60,6 @@ English article about tinylog 2 by Erik Pragt
 
 [Welches Logging-Framework für Java nutzen?](https://blog.doubleslash.de/welches-logging-framework-fuer-java-nutzen/)  
 German comparison of multiple logging frameworks including tinylog 2
-
-[tinylog Tutorial](https://mkyong.com/logging/tinylog-tutorial/)  
-English tutorial about the main features of tinylog 2 with GitHub source code examples by mkyong
 
 ## Videos
 
