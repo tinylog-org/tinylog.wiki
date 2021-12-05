@@ -31,6 +31,15 @@ Example application for configuring tinylog via Typesafe's Config
 
 ## Articles and Tutorials
 
+[tinylog – Rolling File Writer Tutorial](https://crunchify.com/tinylog-rolling-file-writer-tutorial/)
+English tutorial for tinylog's rolling file writer by App Shah
+
+[tinylog – Lightweight, Simplified logging framework for Java](https://crunchify.com/tinylog-lightweight-simplified-logging-framework-for-java-helloworld-tutorial-lets-get-started/)
+English "Hello World" tutorial and logging level details by App Shah
+
+[Schlankes Logging mit tinylog 2.3](https://entwickler.de/security/schlankes-logging-mit-tinylog-23)
+German tutorial about using tinylog 2.3 with a focus of differences to other logging frameworks by Martin Winandy
+
 [tinylog Tutorial](https://mkyong.com/logging/tinylog-tutorial/)  
 English tutorial about the main features of tinylog 2 with GitHub source code examples by mkyong
 
