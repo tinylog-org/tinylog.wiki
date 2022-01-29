@@ -366,12 +366,17 @@ locale = en_US
 
 ## ProGuard
 
-tinylog can be used with ProGuard, but needs a few rules. Otherwise, dynamic loading of the logging provider, writers, and policies won't work.
+tinylog can be used with ProGuard, but needs three rules. Otherwise, dynamic loading of the logging provider, writers, and policies won't work. Additionally, some warnings can be explicitly disabled by ignoring two classes and two packages. tinylog uses `dalvik.system.VMStack` on Android devices for performance optimizations. The other class and packages would be only loaded on JVMs, but not on Android devices.
 
 ```
 -keepnames interface org.tinylog.**
 -keepnames class * implements org.tinylog.**
 -keepclassmembers class * implements org.tinylog.** { <init>(...); }
+
+-dontwarn dalvik.system.VMStack
+-dontwarn java.lang.**
+-dontwarn javax.naming.**
+-dontwarn sun.reflect.Reflection
 ```
 
 ## Severity Level
