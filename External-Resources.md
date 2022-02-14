@@ -31,6 +31,9 @@ Example application for configuring tinylog via Typesafe's Config
 
 ## Articles and Tutorials
 
+[Spring Boot integration lightweight logging framework tinylog](https://www.springcloud.io/post/2022-02/spring-boot-tinylog/)  
+English tutorial for using tinylog as logging back-end for Spring Boot by springcloud.io
+
 [tinylog – Rolling File Writer Tutorial](https://crunchify.com/tinylog-rolling-file-writer-tutorial/)  
 English tutorial for tinylog's rolling file writer by App Shah
 
