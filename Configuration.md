@@ -354,15 +354,15 @@ ERROR: java.lang.RuntimeException: java.io.FileNotFoundException: file.log
         at Application.main(Application.java:9)
 ```
 
-## JNDI value
+## JNDI Values
 
 The values of properties can contain placeholders for JNDI values since tinylog 2.5. These placeholders are automatically resolved at runtime. The format of placeholders for JNDI values is `@{value}`, which will resolve the JNDI value from `java:comp/env/value`.
 
-Example for `java:comp/env/log/path`:
+Example:
 
 ```properties
 writer      = file
-writer.file = ${log/path}/log.txt
+writer.file = ${log/path}/log.txt # resolves path from java:comp/env/log/path
 ```
 
 In case a JNDI value is not set, it is possible to define a default value. The optional default value can be set after the name of the JNDI value, separated by a colon.
@@ -371,7 +371,7 @@ Example:
 
 ```properties
 writer      = file
-writer.file = ${log/path:/tmp}/log.txt
+writer.file = ${log/path:/tmp}/log.txt  # use /tmp if java:comp/env/log/path doesn't exist
 ```
 
 ## Locale
@@ -590,7 +590,7 @@ Example for JDBC:
 writer                 = jdbc
 writer.level           = debug                               # optional
 writer.url             = jdbc:mysql://localhost:3306/example # required
-writer.schema          = public                              # optional, default depends on DB
+writer.schema          = public                              # optional, default depends on database
 writer.table           = LOG_ENTRIES                         # required
 writer.user            = jeffrey                             # if required by database
 writer.password        = Ya3D_frgTr                          # if required by database
@@ -607,7 +607,7 @@ Example for Java EE data source:
 writer                 = jdbc
 writer.level           = debug                               # optional
 writer.url             = java:comp/env/jdbc/ExampleDS        # required
-writer.schema          = public                              # optional, default depends on DB
+writer.schema          = public                              # optional, default depends on database
 writer.table           = LOG_ENTRIES                         # required
 writer.reconnect       = true                                # optional, default: false
 writer.batch           = true                                # optional, default: false
