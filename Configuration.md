@@ -660,6 +660,7 @@ Placeholder  | Description
 :----------- |:------------
 {count}      | Consecutive number, starting with "0"
 {date}       | Current date and time. Optionally there can be a custom date format pattern such as "{date: HH:mm:ss.SSS}". The date format pattern is compatible with [SimpleDateFormat](https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/text/SimpleDateFormat.html) and on Java 9 (or higher), also with [DateTimeFormatter](https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/time/format/DateTimeFormatter.html) that supports milliseconds and nanoseconds. The default date format pattern is "yyyy-MM-dd_HH-mm-ss".
+{dynamic}    | Dynamic text, available since tinylog 2.5. The actual text can be set in Java by calling the static method `DynamicSegment.setText()`. Setting a new text will trigger a rollover event for the dynamic policy. The initial text can be set as "{dynamic: initial text}".
 {pid}        | Process ID of the application
 
 Multiple placeholders can be combined in a file pattern, for example in `writer.file = /{date:yyyy}/{date:MM}/log-{pid}.{count}`. Here, the log files are created in a directory with the current year in a subdirectory with the current month. The log file name contains the process ID of the application. Log files with the same process ID are numbered consecutively for each process ID, starting with "0".
@@ -671,6 +672,7 @@ When a new log file has to be started, it can be defined via policies. This can 
 Policies       | Property Value | Description
 :--------------|:-------------- |:------------
 Daily Policy   | daily          | Starts a new log file every day. The time can be defined in 24-hour clock time format, such as: `daily: 03:00`. The default is at midnight (00:00). Since tinylog 2.4, the time zone can be set explicitly (for example `daily: 03:00@UTC`).
+Dynamic Policy | dynamic        | Starts a new log file when calling the static methods `DynamicPolicy.setReset()` or `DynamicSegment.setText()` (available since tinylog 2.5).
 Monthly Policy | monthly        | Starts a new log file on the first day of each month. The time can be defined in 24-hour clock time format, such as: `monthly: 03:00`. The default is at midnight (00:00). This policy is available for tinylog 2.3 and later. Since tinylog 2.4, the time zone can be set explicitly (for example `monthly: 03:00@UTC`). 
 Size Policy    | size           | Starts a new log file when the current file exceeds the defined maximum file size. The definition of the file size is mandatory. For example, `size: 10mb` would start a new log file when the current exceeds 10 MB.
 Startup Policy | startup        | Starts a new log file at every startup of the application.
