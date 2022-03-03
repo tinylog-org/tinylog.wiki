@@ -362,7 +362,7 @@ Example:
 
 ```properties
 writer      = file
-writer.file = ${log/path}/log.txt # resolves path from java:comp/env/log/path
+writer.file = @{log/path}/log.txt # resolves path from java:comp/env/log/path
 ```
 
 In case a JNDI value is not set, it is possible to define a default value. The optional default value can be set after the name of the JNDI value, separated by a colon.
@@ -371,7 +371,7 @@ Example:
 
 ```properties
 writer      = file
-writer.file = ${log/path:/tmp}/log.txt  # use /tmp if java:comp/env/log/path doesn't exist
+writer.file = @{log/path:/tmp}/log.txt  # use /tmp if java:comp/env/log/path doesn't exist
 ```
 
 ## Locale
