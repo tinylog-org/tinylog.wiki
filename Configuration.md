@@ -354,6 +354,26 @@ ERROR: java.lang.RuntimeException: java.io.FileNotFoundException: file.log
         at Application.main(Application.java:9)
 ```
 
+## JNDI value
+
+The values of properties can contain placeholders for JNDI values since tinylog 2.5. These placeholders are automatically resolved at runtime. The format of placeholders for JNDI values is `@{value}`, which will resolve the JNDI value from `java:comp/env/value`.
+
+Example for `java:comp/env/log/path`:
+
+```properties
+writer      = file
+writer.file = ${log/path}/log.txt
+```
+
+In case a JNDI value is not set, it is possible to define a default value. The optional default value can be set after the name of the JNDI value, separated by a colon.
+
+Example:
+
+```properties
+writer      = file
+writer.file = ${log/path:/tmp}/log.txt
+```
+
 ## Locale
 
 The locale is primarily used for formatting numbers and dates. If not explicitly set, the default locale of the Java virtual machine is used.
@@ -554,7 +574,7 @@ writer.buffered = true               # optional, default: false
 
 ### JDBC Writer
 
-The JDBC writer inserts log entries into a defined table of an SQL database or a Java EE data source. For establishing the connection, the properties `writer.url` for the connection URL, and `writer.table` for the name of the database table, are required. Connection URLs for Java EE data sources and JDBC can be configured in the same way. tinylog will detect (on the basis of the URL) if it is a data source or JDBC. Username and password must not be configured for Java EE data sources in tinylog, as they are usually already defined in the data source itself.
+The JDBC writer inserts log entries into a defined table of an SQL database or a Java EE data source. For establishing the connection, the properties `writer.url` for the connection URL, and `writer.table` for the name of the database table, are required. Connection URLs for Java EE data sources and JDBC can be configured in the same way. tinylog will detect (on the basis of the URL), if it is a data source or JDBC. Username and password must not be configured for Java EE data sources in tinylog, as they are usually already defined in the data source itself. In case, the table is not in the default schema of the database, the schema can be set via the property `writer.schema` since tinylog 2.5.
 
 The fields of a database table have to be mapped to [format patterns](#format-pattern) like `writer.field.LEVEL = {level}` for example. The property name always starts with `writer.field` and ends with the field name in the database table. In the previous example, the field name would be `LEVEL`. The property value can be a usual format pattern. Complex format patterns with multiple placeholders such as `writer.field.MESSAGE = {class}.{method}() {message}` are supported. If a format pattern contains only one placeholder, the curly brackets are optional. For example, `writer.field.LEVEL = {level}` and `writer.field.LEVEL = level` are identical.
 
@@ -570,6 +590,7 @@ Example for JDBC:
 writer                 = jdbc
 writer.level           = debug                               # optional
 writer.url             = jdbc:mysql://localhost:3306/example # required
+writer.schema          = public                              # optional, default depends on DB
 writer.table           = LOG_ENTRIES                         # required
 writer.user            = jeffrey                             # if required by database
 writer.password        = Ya3D_frgTr                          # if required by database
@@ -586,6 +607,7 @@ Example for Java EE data source:
 writer                 = jdbc
 writer.level           = debug                               # optional
 writer.url             = java:comp/env/jdbc/ExampleDS        # required
+writer.schema          = public                              # optional, default depends on DB
 writer.table           = LOG_ENTRIES                         # required
 writer.reconnect       = true                                # optional, default: false
 writer.batch           = true                                # optional, default: false
