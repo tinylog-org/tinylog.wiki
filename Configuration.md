@@ -620,6 +620,8 @@ writer.field.MESSAGE   = {class}.{method}() {message}
 
 The JSON writer writes log entries as JSON to a defined file and is available since tinylog 2.4. The required properties are `writer.file` for the absolute or relative path to a log file and `writer.field.*` for all fields to output. The property name of the fields to be output starts with `writer.field` and ends with the field name for the name-value pair to be output. For example, the name-value pair `writer.field.level = {level}` would be written as `"level": "INFO"` into the JSON file. The property value can be any kind of format pattern. Even complex format patterns with multiple placeholders such as `writer.field.MESSAGE = {class}.{method}() {message}` are supported. If a format pattern contains only one placeholder, the curly brackets are optional. For example, `writer.field.level = {level}` and `writer.field.level = level` are identical.
 
+Two different formats are supported: standard JSON (default) and line-delimited JSON (LDJSON). If using standard JSON, all log entries are stored as a JSON object in a JSON array. If using line-delimited JSON, each log entry is stored as a JSON object in a single line. Whenever possible, it is recommended to use line-delimited JSON for performance reasons.
+
 Optionally, the output can be buffered. In this case, new log entries are written to a buffer and output to the log file, together with a delay. This will be significantly faster, especially in connection with activation of the [writing thread](#writing-thread).
 
 By default, an existing log file is overwritten at startup. However, the append mode can be enabled to have an endless log file that is continued at startup.
@@ -632,6 +634,7 @@ Example:
 writer               = json
 writer.level         = debug              # optional
 writer.file          = log.json           # required, absolute or relative path
+writer.format        = LDJSON             # optional, default: JSON
 writer.field.level   = level              # short for {level}
 writer.field.source  = {class}.{method}()
 writer.field.message = message            # short for {message}
