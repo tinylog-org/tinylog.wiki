@@ -64,7 +64,7 @@ German news article about the release of tinylog 2.1 by Martin Winandy
 [Java-Logging-Framework tinylog in Version 2.0 erschienen](https://www.heise.de/developer/meldung/Java-Logging-Framework-tinylog-in-Version-2-0-erschienen-4501478.html)  
 German news article about the release of tinylog 2.0 by Alexander Neumann
 
-[TinyLog – Lightweight Java Logging Framework Tutorial](https://www.journaldev.com/31579/tinylog-lightweight-java-logging-framework-tutorial)  
+[TinyLog – Lightweight Java Logging Framework Tutorial](https://all-learning.com/tinylog-lightweight-java-logging-framework-tutorial/)  
 English tutorial for tinylog 2 by Pankaj
 
 [Better logging with TinyLog 2](https://dzone.com/articles/better-logging-with-tinylog-2)  
