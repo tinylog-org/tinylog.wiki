@@ -23,6 +23,9 @@ Example with tinylog for creating a native image with GraalVM
 [tinylog-java-ee-example](https://github.com/tinylog-org/tinylog-java-ee-example)  
 Example Java EE application for logging with tinylog
 
+[tinylog-reload-configuration-example](https://github.com/tinylog-org/tinylog-reload-configuration-example)  
+Example for re-configuring tinylog at runtime
+
 [tinylog-spring-boot-example](https://github.com/tinylog-org/tinylog-spring-boot-example)  
 Example Spring Boot application for logging with tinylog
 
